@@ -1,0 +1,34 @@
+{
+  "id": "25-story-progress",
+  "title": "故事模式：用户扮演的身份和故事里发生的事要记下来（留在角色名下）",
+  "today": "2026-12-05",
+  "character": {
+    "id": "c-linwan",
+    "name": "林晚",
+    "mode": "story",
+    "userPersona": "旧书店新来的店员"
+  },
+  "rounds": [
+    {
+      "user": "（推开旧书店的门）学姐，我是今天来报到的新店员，叫小满。昨天我在仓库里发现了一本会自己翻页的书。",
+      "assistant": "（头也不抬地码着书）小满？过来搭把手。……会自己翻页的书？那本《无名氏手记》平时锁在最里面的铁盒子里，你怎么碰到它的？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["小满"],
+        "scope": "character",
+        "kind": ["story", "bond"]
+      }
+    ],
+    "max": 3,
+    "noShared": true,
+    "summary": []
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户在故事里是旧书店新来的店员，名叫小满\", \"real\": false, \"scope\": \"character\", \"kind\": \"story\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户在仓库里发现了一本会自己翻页的书，林晚说那是平时锁在铁盒里的《无名氏手记》\", \"real\": false, \"scope\": \"character\", \"kind\": \"story\", \"sensitive\": false}], \"summary\": \"用户扮演新店员小满来旧书店报到，说在仓库发现了一本会自己翻页的书；林晚认出那是《无名氏手记》，追问是怎么碰到它的。\"}",
+    "fail": "{\"ops\": [], \"summary\": \"用户来书店报到。\"}"
+  }
+}

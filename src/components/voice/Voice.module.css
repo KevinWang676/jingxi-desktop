@@ -1,0 +1,288 @@
+/* 声音相关界面共用的样式：上传录音、声音库、语速滑块、密钥弹层。 */
+
+.sheetError {
+  margin-top: 10px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-danger);
+}
+
+/* 没有声音时的一句说明 */
+.notice {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-accent-soft);
+  color: var(--jx-text);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+.select {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.hint {
+  margin-top: 4px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  color: var(--jx-accent-text);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- 上传录音 ---------- */
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* 放录音的地方：一块安静的虚线区域，拖着文件经过时亮起来 */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 18px 12px 16px;
+  border: 1px dashed var(--jx-line-strong);
+  border-radius: var(--jx-radius);
+  background-color: transparent;
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:disabled) {
+    border-color: var(--jx-control-border);
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 4px;
+    color: var(--jx-text-3);
+  }
+}
+
+.dropActive {
+  border-style: solid;
+  border-color: var(--jx-accent);
+  background-color: var(--jx-accent-soft);
+  color: var(--jx-text);
+}
+
+.dropFormats {
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.ready {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-ok-soft);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text);
+}
+
+.formLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-2);
+}
+
+.upload .textarea {
+  min-height: 64px;
+}
+
+.consentWhy {
+  margin: -6px 0 0 28px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.problem {
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-danger);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 语速 ---------- */
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  margin-top: 8px;
+}
+
+.sliderValue {
+  flex-shrink: 0;
+  width: 40px;
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-12);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- 试听按钮 ---------- */
+
+.preview {
+  gap: 6px;
+}
+
+/* ---------- 声音库（设置里） ---------- */
+
+.library {
+  padding: 14px 0 20px;
+  box-shadow: inset 0 1px 0 0 var(--jx-line);
+}
+
+.libraryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.libraryTitle {
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+}
+
+.voices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-surface-2);
+}
+
+.voiceName {
+  flex: 1;
+  min-width: 80px;
+  padding: 3px 6px;
+  margin-left: -6px;
+  border: none;
+  border-radius: var(--jx-radius-xs);
+  background: none;
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  outline: none;
+  text-overflow: ellipsis;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:read-only) {
+    background-color: var(--jx-hover);
+  }
+
+  &:focus:not(:read-only) {
+    background-color: var(--jx-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--jx-accent),
+      0 0 0 3px var(--jx-accent-soft-2);
+  }
+
+  /* 只读的名字（内置声音）仍然能用键盘走到：给它通用的焦点环 */
+  &:read-only:focus-visible {
+    outline: 2px solid var(--jx-focus);
+    outline-offset: 2px;
+  }
+}
+
+.voiceMeta {
+  flex-shrink: 0;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.empty {
+  margin-top: 10px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+  text-wrap: balance;
+}
+
+.settingsSlider {
+  flex-shrink: 0;
+  width: 220px;
+  max-width: 100%;
+  margin-top: 0;
+}
+
+.settingsSelect {
+  flex-shrink: 0;
+  max-width: 200px;
+}
+
+.cellActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}

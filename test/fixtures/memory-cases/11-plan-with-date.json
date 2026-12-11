@@ -1,0 +1,32 @@
+{
+  "id": "11-plan-with-date",
+  "title": "有日期的计划：填上 date，进入「关于你」",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "12 月 20 号我要考研初试了，这两周每天都泡在图书馆刷题。",
+      "assistant": "只剩两周了啊。政治背得怎么样了？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["考研"],
+        "date": "2026-12-20",
+        "kind": ["plan"],
+        "scope": "shared"
+      }
+    ],
+    "max": 2
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户 2026 年 12 月 20 日要参加考研初试，考前两周每天在图书馆刷题\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\", \"sensitive\": false, \"date\": \"2026-12-20\"}], \"summary\": \"用户说 12 月 20 日要考研初试，最近每天在图书馆刷题。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户在准备考研\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\"}], \"summary\": \"用户要考研。\"}"
+  }
+}

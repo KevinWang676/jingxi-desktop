@@ -1,0 +1,29 @@
+/*
+ * 日记的心情颜色：八种心情各一个颜色，月历上的小圆点、日记页的心情图形和分享卡片都从这里取。
+ * 只有这一处定义，换一套配色时改这里就够了（变量名见 services/diary/moods.ts 的 moodColorVar）。
+ *
+ * 浅色一组像钢笔水：压得够深，在纸色（#f6f1e7）与纸白上都不低于 3:1；日记那一页纸在深色主题里
+ * 仍按浅色排（.jx-light），用的也是这一组。深色一组提亮，放在夜海上的月历里。
+ */
+body,
+.jx-light {
+  --diary-mood-sunny: #a86f08; /* 晴朗 */
+  --diary-mood-calm: #3f7fa8; /* 平静 */
+  --diary-mood-missing: #7464b0; /* 想念 */
+  --diary-mood-joyful: #c75645; /* 雀跃 */
+  --diary-mood-low: #67737f; /* 低落 */
+  --diary-mood-sleepy: #8f7458; /* 困倦 */
+  --diary-mood-curious: #23857a; /* 好奇 */
+  --diary-mood-safe: #4b8746; /* 安心 */
+}
+
+body[data-ds-dark-theme] {
+  --diary-mood-sunny: #f0bb4a;
+  --diary-mood-calm: #7fb6dc;
+  --diary-mood-missing: #a898dc;
+  --diary-mood-joyful: #f08c7d;
+  --diary-mood-low: #98a4b1;
+  --diary-mood-sleepy: #c9b096;
+  --diary-mood-curious: #5cc0af;
+  --diary-mood-safe: #8cc486;
+}

@@ -1,0 +1,108 @@
+/* 准备声音时轻轻闪动：告诉用户已经在办了，但不挡住任何操作 */
+.preparing svg {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.active {
+  color: var(--jx-accent-text);
+}
+
+.error {
+  color: var(--jx-danger);
+}
+
+/* 播放时的三根小竖条 */
+.bars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 16px;
+  height: 14px;
+
+  span {
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background-color: currentColor;
+    transform: scaleY(0.4);
+    animation: bar 0.9s ease-in-out infinite;
+  }
+
+  span:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+
+  span:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+}
+
+/* 暂停：竖条停在原地 */
+.paused span {
+  animation-play-state: paused;
+}
+
+.row {
+  position: relative;
+  left: -6px;
+  display: flex;
+  align-items: center;
+  padding-top: 4px;
+  padding-bottom: 6px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preparing svg,
+  .bars span {
+    animation: none !important;
+  }
+
+  .preparing svg {
+    opacity: 0.6;
+  }
+
+  .bars span:nth-child(2) {
+    transform: scaleY(0.9);
+  }
+
+  .bars span:nth-child(3) {
+    transform: scaleY(0.6);
+  }
+}
+
+/* 按钮旁边的说明：排在这一行按钮的最后，不挤开复制、重新生成等按钮 */
+.note {
+  order: 1;
+  min-width: 0;
+  margin-left: 6px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.noteError {
+  color: var(--jx-danger);
+}

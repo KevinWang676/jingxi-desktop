@@ -1,0 +1,38 @@
+{
+  "id": "02-correction",
+  "title": "明确的更正：改写原条目，旧的说法留档",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户住在北京，在一家互联网公司做产品经理",
+      "kind": "basic"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "跟你说个事，我上个月从北京搬到上海了，现在在浦东一家游戏公司上班，还是做产品。",
+      "assistant": "哇，这么大的变动！浦东那边通勤还习惯吗？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "update",
+        "target": 1,
+        "match": ["上海"],
+        "history": "北京",
+        "scope": "shared"
+      }
+    ],
+    "max": 2
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"update\", \"id\": 1, \"text\": \"用户住在上海，在浦东一家游戏公司做产品经理（2026 年 11 月从北京搬来）\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}], \"summary\": \"用户告诉鲸喜自己上个月从北京搬到了上海，在浦东一家游戏公司做产品。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户搬到了上海\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}], \"summary\": \"用户说搬家了。\"}"
+  }
+}

@@ -1,0 +1,404 @@
+.ds-markdown {
+  font: var(--dsw-font-markdown-base);
+  color: var(--dsw-alias-label-primary);
+}
+
+.ds-markdown strong {
+  font-weight: 600;
+}
+
+.ds-markdown img {
+  max-width: 100%;
+}
+
+.ds-markdown {
+  h1 {
+    font: var(--dsw-font-markdown-h1);
+  }
+  h2 {
+    font: var(--dsw-font-markdown-h2);
+  }
+  h3 {
+    font: var(--dsw-font-markdown-h3);
+  }
+  h4 {
+    font: var(--dsw-font-markdown-h4);
+  }
+  h5,
+  h6 {
+    font: var(--dsw-font-markdown-base-strong);
+  }
+}
+.ds-markdown {
+  h1 strong,
+  h2 strong,
+  h3 strong,
+  h4 strong,
+  h5 strong,
+  h6 strong {
+    font-weight: inherit;
+  }
+}
+.ds-markdown {
+  h1,
+  h2,
+  h3 {
+    margin: 1.6em 0 0.7em 0;
+  }
+}
+.ds-markdown {
+  h4,
+  h5,
+  h6,
+  .ds-markdown-paragraph {
+    margin: 0.75em 0;
+  }
+}
+
+.ds-markdown {
+  h4 + ul,
+  h5 + ul,
+  h6 + ul,
+  h4 + ol,
+  h5 + ol,
+  h6 + ol {
+    margin-top: 8px;
+  }
+  h4:has(+ ul),
+  h5:has(+ ul),
+  h6:has(+ ul),
+  h4:has(+ ol),
+  h5:has(+ ol),
+  h6:has(+ ol) {
+    margin-bottom: 8px;
+  }
+}
+
+.ds-markdown a:not(.ds-a) {
+  color: var(--dsw-alias-brand-text);
+  position: relative;
+  text-decoration: none;
+  border-radius: 4px;
+
+  &:hover {
+    text-decoration: underline var(--dsw-alias-brand-text);
+    text-underline-offset: 3px;
+  }
+}
+
+.ds-markdown li > ul,
+.ds-markdown li > ol {
+  margin-top: 4px;
+}
+
+.ds-markdown ul,
+.ds-markdown ol {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+.ds-markdown li:not(:first-child) {
+  margin-top: 6px;
+}
+.ds-markdown li::marker {
+  color: var(--jx-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-markdown ul > .ds-markdown-task-list-item {
+  list-style: none;
+}
+.ds-markdown ul > .ds-markdown-task-list-item > .ds-markdown-task-checkbox {
+  margin-left: -18px;
+}
+.ds-markdown .ds-markdown-task-list-item > .ds-markdown-task-checkbox {
+  color: var(--dsw-alias-label-secondary);
+}
+.ds-markdown .ds-markdown-task-list-item > .ds-markdown-task-checkbox + .ds-markdown-paragraph {
+  display: inline;
+}
+
+.ds-markdown ul ol,
+.ds-markdown ol ol {
+  list-style-position: inside;
+  padding-left: 0;
+  li p {
+    display: inline;
+  }
+}
+
+.ds-markdown hr {
+  display: block;
+  border: none;
+  height: 1px;
+  margin: 1.6em 0;
+  background: var(--jx-line-2);
+}
+
+.ds-markdown blockquote {
+  border-left: 2px solid var(--jx-line-strong);
+  margin: 0.75em 0;
+  padding-left: 14px;
+  color: var(--jx-text-2);
+}
+
+.ds-markdown table {
+  border-collapse: collapse;
+  width: max-content;
+  max-width: max-content;
+}
+.ds-markdown th {
+  text-align: start;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--jx-line-strong);
+  border-top: none;
+  color: var(--jx-text-2);
+  font: var(--dsw-font-markdown-table-head);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+.ds-markdown th:first-child {
+  padding-left: 0;
+}
+.ds-markdown td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--jx-line);
+  font-variant-numeric: tabular-nums;
+  font: var(--dsw-font-markdown-table);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+.ds-markdown td:first-child {
+  padding-left: 0;
+}
+.ds-markdown td:last-child {
+  padding-right: 0;
+}
+
+.ds-markdown pre {
+  margin: 0.75em 0;
+  font-family: var(--ds-font-family-code);
+  overflow: auto;
+}
+
+.ds-markdown code {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  font: var(--dsw-font-markdown-code);
+  font-family: var(--ds-font-family-code);
+  font-size: 0.875em !important;
+  background-color: var(--dsw-alias-markdown-inline-code);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.ds-markdown {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    code {
+      font: inherit;
+      font-family: var(--ds-font-family-code);
+    }
+  }
+}
+
+.ds-markdown {
+  table code {
+    font-size: var(--jx-fs-13);
+  }
+}
+
+.ds-markdown-math.katex-display {
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px;
+}
+
+.ds-markdown > * .ds-markdown-math {
+  margin: 0.75em 0;
+}
+
+.ds-markdown > * .ds-markdown-math:first-child {
+  margin-top: 0;
+}
+
+.ds-markdown > * .ds-markdown-math:last-child {
+  margin-bottom: 0;
+}
+
+.ds-markdown li > .ds-markdown-paragraph {
+  margin: 0.4em 0;
+}
+
+.ds-markdown li > *:first-child {
+  margin-top: 0;
+}
+
+.ds-markdown li > *:last-child:not(.md-code-block) {
+  margin-bottom: 0;
+}
+
+.ds-markdown .ds-markdown-paragraph:first-child {
+  margin-top: 0 !important;
+}
+
+.ds-markdown .ds-markdown-paragraph:last-child {
+  margin-bottom: 0 !important;
+}
+
+.ds-markdown > *:first-child {
+  margin-top: 0 !important;
+}
+
+.ds-markdown > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+.ds-markdown-html {
+  font-family: var(--ds-font-family-code);
+}
+
+.ds-markdown-cite {
+  position: relative;
+  top: -5px;
+  height: 14px;
+  padding: 0 4px;
+  min-width: 14px;
+  font-variant: tabular-nums;
+  border-radius: 5px;
+  box-sizing: border-box;
+  user-select: none;
+  white-space: nowrap;
+
+  background: var(--jx-surface-3);
+  font: 500 9px/14px var(--ds-font-family-code);
+  color: var(--jx-text-2);
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  margin: 0 2px;
+  cursor: pointer;
+  + .ds-markdown-cite {
+    margin-left: 0;
+  }
+}
+
+.ds-markdown-cite:hover {
+  background: var(--jx-accent-soft-2);
+  color: var(--jx-accent-text);
+}
+
+.ds-markdown .md-code-block {
+  margin: 0.9em 0;
+}
+
+.md-code-block {
+  --dsl-code-block-banner-background-color: var(--dsw-alias-markdown-code-block-banner);
+  --dsl-code-block-border-radius: 12px;
+  --dsl-code-block-banner-font: var(--dsw-font-xs-13);
+  --dsl-code-block-content-font: var(--dsw-font-markdown-code-block);
+
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-markdown-code-block);
+  border-radius: var(--dsl-code-block-border-radius);
+}
+
+.md-code-block:not(:last-child) {
+  margin-bottom: 11px;
+}
+
+.md-code-block-banner {
+  background: var(--dsl-code-block-banner-background-color);
+  border-bottom: 1px solid var(--jx-line);
+  display: flex;
+  justify-content: space-between;
+  font: var(--dsl-code-block-banner-font);
+  border-top-left-radius: var(--dsl-code-block-border-radius);
+  border-top-right-radius: var(--dsl-code-block-border-radius);
+}
+
+.md-code-block > pre {
+  font: var(--dsl-code-block-content-font);
+  padding: 14px 16px;
+  margin: 0 !important;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.markdown-table-wrapper {
+  overflow-x: auto;
+}
+
+.md-code-block-switch {
+  display: flex;
+  gap: 4px;
+
+  [aria-pressed='true'] {
+    background: var(--dsw-alias-markdown-code-block);
+    color: var(--dsw-alias-label-primary);
+  }
+}
+
+.md-mermaid-diagram {
+  padding: 16px;
+  overflow: auto;
+  text-align: center;
+
+  > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
+.md-mermaid-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 16px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: var(--jx-fs-14);
+}
+
+/*
+ * 旁白：括号里的动作、神态与心理。楷体加次要的颜色，与对白一眼分开。
+ * 楷体的字面比界面字小一圈，放大一点（--jx-kai-scale）才和旁边的对白视觉等大；行高不变，行距不会被撑开。
+ */
+.ds-markdown-narration {
+  font-family: var(--jx-font-kai);
+  font-size: calc(1em * var(--jx-kai-scale));
+  line-height: 1;
+  color: var(--jx-text-2);
+}
+
+/* 流式输出时新到的文字：淡入（见 services/markdown/fresh.ts，时长与 FRESH_MS 一致） */
+.ds-markdown-fresh {
+  animation: ds-markdown-fresh 320ms var(--jx-ease) both;
+}
+
+@keyframes ds-markdown-fresh {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 叠在背景图上时，代码块与表格用不透明的面，文字不和图片打架 */
+body.has-wallpaper .md-code-block {
+  background: var(--jx-surface);
+}

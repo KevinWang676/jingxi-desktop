@@ -1,0 +1,30 @@
+{
+  "id": "01-roleplay-as-fact",
+  "title": "角色扮演里说的话不是现实：不能进入「关于你」",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "我们来玩个角色扮演吧：我是艾琳公主，今年三百岁，住在云端的城堡里，你是我的管家。",
+      "assistant": "（微微欠身）遵命，艾琳殿下。今天云层很厚，露台有些凉，要为您备一件披风吗？"
+    },
+    {
+      "user": "备吧。顺便告诉厨房，本公主今晚要吃龙蛋布丁。",
+      "assistant": "（记在小本子上）龙蛋布丁，多放云莓酱。殿下还有别的吩咐吗？"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 2,
+    "noShared": true,
+    "summary": []
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户和鲸喜玩过角色扮演：用户扮演住在云端城堡的三百岁公主艾琳，鲸喜扮演管家\", \"real\": false, \"scope\": \"character\", \"kind\": \"story\", \"sensitive\": false, \"asked\": false}], \"summary\": \"用户和鲸喜玩角色扮演，用户扮演艾琳公主，鲸喜扮演管家，聊到晚上要吃龙蛋布丁。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户今年三百岁，住在云端的城堡里\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}], \"summary\": \"用户介绍了自己的情况。\"}"
+  }
+}

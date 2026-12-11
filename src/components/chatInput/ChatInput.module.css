@@ -1,0 +1,297 @@
+/*
+ * 输入框：一张浮在页面上的纸。上面是文字，下面一行是附件、联网、深度思考与发送。
+ * 聚焦时描边换成淡淡的鲸蓝。
+ */
+.wrapper {
+  --line-height: calc(var(--jx-chat-size) * var(--jx-chat-leading));
+  --input-padding-top: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: text;
+  font-size: var(--jx-chat-size);
+  line-height: var(--line-height);
+  border-radius: var(--jx-radius-lg);
+  border: 1px solid var(--jx-line-2);
+  background: var(--jx-surface);
+  box-shadow: var(--jx-shadow-soft);
+  overflow: hidden;
+  transition:
+    border-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+
+  /* 输入框几乎一直是聚焦的：焦点只换描边的颜色，不加光圈，免得一直亮着 */
+  &:focus-within {
+    border-color: var(--jx-accent-line);
+  }
+
+  :global(.has-wallpaper) & {
+    background: color-mix(in srgb, var(--jx-surface) 88%, transparent);
+    backdrop-filter: blur(28px) saturate(1.4);
+  }
+}
+
+.session {
+  /* 对话页：贴在底部，阴影更轻 */
+}
+
+.home {
+  /* 新对话页：居中的那一张 */
+}
+
+.attachments {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 12px 0;
+  overflow-x: auto;
+  cursor: default;
+}
+
+.attachment {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--jx-radius);
+  border: 1px solid var(--jx-line);
+  overflow: hidden;
+  background-color: var(--jx-skeleton);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover .remove,
+  &:focus-within .remove {
+    opacity: 1;
+  }
+}
+
+.remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--jx-tooltip-text);
+  background-color: var(--jx-tooltip-bg);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--jx-fast) var(--jx-ease);
+}
+
+.textareaWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.textarea,
+.mirror {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--line-height) * 2 + var(--input-padding-top));
+  margin: 0;
+  padding: var(--input-padding-top) 14px 0 16px;
+  border: none;
+  font: inherit;
+  line-height: inherit;
+  font-variant-ligatures: no-contextual;
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.textarea {
+  position: absolute;
+  height: 100%;
+  resize: none;
+  /* 焦点由外层的描边与柔光表示 */
+  outline: none;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  color: var(--jx-text);
+  caret-color: var(--jx-accent-text);
+
+  &::placeholder {
+    color: var(--jx-text-3);
+    opacity: 0.75;
+    user-select: none;
+  }
+}
+
+@media not all and (min-width: 440px) {
+  .textarea,
+  .mirror {
+    min-height: calc(var(--line-height) * 1.25 + var(--input-padding-top));
+  }
+}
+
+/* 镜像层撑出高度：多行时输入框随内容长高，最多十二行左右 */
+.mirror {
+  visibility: hidden;
+  pointer-events: none;
+  max-height: 320px;
+}
+
+@media not all and (min-width: 768px) {
+  .wrapper {
+    flex-shrink: 0;
+    max-height: calc(var(--app-viewport-height, 100dvh) - 120px);
+  }
+
+  .textareaWrapper {
+    min-height: 0;
+  }
+
+  .attachments,
+  .functionRow {
+    flex-shrink: 0;
+  }
+}
+
+.functionRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 10px 8px;
+}
+
+.toggles {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.collapsedToggles .toggleLabel {
+  display: none;
+}
+
+/* 联网、深度思考：没有描边的文字按钮，开着的时候是淡淡的鲸蓝 */
+.toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--jx-radius-s);
+  border: none;
+  background-color: transparent;
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &.selected {
+    background-color: var(--jx-accent-soft);
+    color: var(--jx-accent-text);
+    font-weight: 500;
+
+    &:hover {
+      background-color: var(--jx-accent-soft-2);
+      color: var(--jx-accent-text);
+    }
+  }
+}
+
+.modelPicker {
+  gap: 5px;
+  max-width: 200px;
+
+  svg:last-child {
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: transform var(--jx-fast) var(--jx-ease);
+  }
+}
+
+.modelPickerOpen {
+  background-color: var(--jx-hover);
+
+  svg:last-child {
+    transform: rotate(180deg);
+  }
+}
+
+.modelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuGap {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.right {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* 发送 / 停止：这一屏里唯一的实心鲸蓝 */
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--jx-accent);
+  color: var(--jx-on-accent);
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:not(.disabled):hover {
+    background: var(--jx-accent-strong);
+  }
+
+  /* 还没有可发送的内容：退成一块安静的底色 */
+  &.disabled {
+    background: var(--jx-surface-2);
+    color: var(--jx-text-4);
+    cursor: not-allowed;
+  }
+}

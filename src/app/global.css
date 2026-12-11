@@ -1,0 +1,172 @@
+:root {
+  --message-list-max-width: 760px;
+  --message-list-padding-horizontal: 40px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --message-list-max-width: 712px;
+    --message-list-padding-horizontal: 28px;
+  }
+}
+
+@media (max-width: 519px) {
+  :root {
+    --message-list-padding-horizontal: 16px;
+  }
+}
+
+body {
+  overflow: hidden;
+  margin: 0;
+  word-break: break-word;
+  font-family: var(--dsw-font-family);
+  font-size: var(--ds-font-size-m);
+  color: var(--dsw-alias-label-primary);
+  background-color: var(--dsw-alias-bg-base);
+  -webkit-text-size-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'kern';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --scroll-color: var(--jx-scroll);
+  --scroll-color-hover: var(--jx-scroll-hover);
+  /* 所有可滚动区域默认用细滚动条，颜色跟随主题 */
+  scrollbar-color: var(--jx-scroll) transparent;
+}
+
+body.dark {
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: var(--jx-selection);
+}
+
+/*
+ * 键盘焦点：所有可聚焦的元素都有同一种焦点环（2px 鲸蓝，外扩 2px）。
+ * 组件自己画了焦点样式的（输入框用描边）在各自的样式里关掉这一条。
+ */
+/* :where 让这两条的优先级为零：组件里任何一条 outline 规则都能覆盖它 */
+:where(:focus-visible) {
+  outline: 2px solid var(--jx-focus);
+  outline-offset: 2px;
+}
+
+:where(:focus:not(:focus-visible)) {
+  outline: none;
+}
+
+/* 按钮与链接沿用界面字体；数字需要对齐的地方用等宽数字 */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.jx-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 楷体：括号里的旁白、档案里的台词。字面比黑体小，放大一点并用次要色 */
+.jx-kai {
+  font-family: var(--jx-font-kai);
+  font-size: calc(1em * var(--jx-kai-scale));
+}
+
+body.change-theme *,
+body.change-theme *::before,
+body.change-theme *::after {
+  transition: none !important;
+}
+
+/* 减少动态效果：所有过渡与动画收成一瞬间，状态变化照常发生 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* ---------- 桌面应用窗口 ---------- */
+
+body {
+  /* 标题栏上系统窗口按钮占用的宽度：macOS 在左，Windows 在右 */
+  --titlebar-left: 0px;
+  --titlebar-right: 0px;
+  --titlebar-top: 0px;
+  /* 顶部可拖动窗口的那一条的高度 */
+  --titlebar-height: 0px;
+  /* 对话列表收起后，对话区左上角那组按钮（展开、新对话）的左边距，以及它们占的宽度 */
+  --jx-collapsed-left: 12px;
+  --jx-collapsed-width: 70px;
+}
+
+body.desktop {
+  --titlebar-height: 40px;
+}
+
+body.platform-darwin:not(.fullscreen) {
+  /* 红绿灯从 x=12 排到 72 左右，略微越过 64px 的角色栏：收起后的按钮再往右让一点 */
+  --jx-collapsed-left: 20px;
+  --titlebar-left: 76px;
+  /* 角色栏、抽屉顶部给红绿灯留出一行 */
+  --titlebar-top: 40px;
+}
+
+body.platform-win32 {
+  --titlebar-right: 138px;
+}
+
+body.desktop {
+  /* 界面文字不随拖拽被选中；消息正文与输入框单独放开 */
+  cursor: default;
+}
+
+/* 可交互的元素与浮层不参与窗口拖动 */
+body.desktop
+  :is(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    label,
+    [role='button'],
+    [role='dialog'],
+    [role='menu'],
+    [role='listbox'],
+    [role='tooltip'],
+    [role='status'],
+    [role='tab'],
+    [role='option'],
+    [data-no-drag]
+  ) {
+  -webkit-app-region: no-drag;
+}
+
+/*
+ * 聊天背景：叠在图片上的文字用页面底色做一圈柔光，面板用半透明的底色加一点模糊，
+ * 任何图片上都读得清。
+ */
+body.has-wallpaper {
+  --wallpaper-text-halo: 0 0 2px var(--dsw-alias-bg-base), 0 0 12px var(--dsw-alias-bg-base);
+  --wallpaper-surface: color-mix(in srgb, var(--dsw-alias-bg-base) 86%, transparent);
+  --wallpaper-blur: blur(14px) saturate(1.2);
+}

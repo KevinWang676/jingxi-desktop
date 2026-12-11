@@ -1,0 +1,80 @@
+# 打包配置：macOS 生成 dmg 与 zip，Windows 生成 NSIS 安装包。
+# 页面与主进程都已打包成单文件，安装包内不带 node_modules。
+# 应用 ID 在首次公开发布前定下：之后再改会断掉升级路径。
+appId: com.jingxiriji.app
+productName: 鲸喜日记
+copyright: Copyright © 2026 KevinWang676 and contributors
+# 还没有自动更新：不生成更新配置（否则会按 git 远端猜一个更新源）
+publish: null
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - dist-desktop/**
+  - package.json
+  - LICENSE
+asar: true
+# Electron 熔断开关：发布版不能被当成普通的 Node 运行、不接受调试参数与 NODE_OPTIONS，
+# 只从校验过的 app.asar 加载代码。否则本机任何程序都能借这个应用的身份读出钥匙串里的密钥。
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+  # 没有签名证书时改完开关要重新做一次临时签名，Apple 芯片的 Mac 才能启动
+  resetAdHocDarwinSignature: true
+# 随应用附带的声音：build/voices 里成对的 <id>.json（name、transcript、speed）与 <id>.wav，
+# 首次启动时作为只读的声音放进声音库（见 desktop/voice.ts 的 importBundled）。目录是空的就什么也不带。
+extraResources:
+  - from: build/voices
+    to: voices
+    filter:
+      - '*.json'
+      - '*.wav'
+# 只保留界面支持的语言包，减小安装体积
+electronLanguages:
+  - zh-CN
+  - en-US
+  - zh_CN
+  - en
+# 安装包文件名用拼音：中文文件名在下载链接里容易乱码
+artifactName: JingXi-${version}-${os}-${arch}.${ext}
+# jingxi:// 链接：官网的「在鲸喜中打开」用它把密钥交给已安装的应用（见 desktop/deeplink.ts）
+protocols:
+  - name: Jingxi Diary
+    schemes:
+      - jingxi
+
+mac:
+  category: public.app-category.social-networking
+  icon: build/icon.png
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+dmg:
+  sign: false
+
+win:
+  icon: build/icon-win.png
+  # 可执行文件名用拼音，兼容只认 ASCII 路径的旧工具；开始菜单与桌面快捷方式仍显示「鲸喜日记」
+  executableName: JingXi
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  # 卸载应用不删除用户数据：对话只会被用户亲手删除
+  deleteAppDataOnUninstall: false
+  shortcutName: 鲸喜日记

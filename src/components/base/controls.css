@@ -1,0 +1,384 @@
+/*
+ * 表单控件与小部件的统一外观。全局类名（jx-*），各处直接挂在元素上：
+ *
+ *   jx-input / jx-textarea   单行、多行输入框（加 jx-invalid 显示出错状态）
+ *   jx-range                 滑块（内联变量 --range-progress 为已滑过的百分比）
+ *   jx-tabs / jx-tab         文字标签页（选中项下方一条细线）
+ *   jx-segment / jx-segment-item  分段选择（两三个互斥选项）
+ *   jx-chip                  小标签（加 jx-chip-accent / -gold / -danger 换色）
+ *   jx-link                  行内的文字按钮与链接
+ *   jx-banner                通栏提示（加 jx-banner-warn / -danger）
+ *   jx-skeleton              加载占位的灰块
+ *   jx-kbd                   快捷键提示
+ *   jx-label / jx-hint       表单项的标题与说明
+ *
+ * 按钮、图标按钮、开关、勾选框、下拉、弹窗、菜单、提示是组件，见同目录的 tsx。
+ */
+
+/* ---------- 输入框 ---------- */
+
+.jx-input,
+.jx-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--jx-line-strong);
+  border-radius: 10px;
+  background-color: var(--jx-surface);
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  outline: none;
+  transition:
+    border-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease);
+}
+
+.jx-input {
+  height: 36px;
+  padding: 0 12px;
+}
+
+.jx-textarea {
+  display: block;
+  min-height: 80px;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+.jx-input::placeholder,
+.jx-textarea::placeholder {
+  color: var(--jx-text-3);
+  opacity: 0.8;
+}
+
+.jx-input:hover:not(:disabled, :focus),
+.jx-textarea:hover:not(:disabled, :focus) {
+  border-color: var(--jx-control-border);
+}
+
+/* 输入框的焦点用描边加一圈柔光表示，不再叠通用的焦点环 */
+.jx-input:focus,
+.jx-textarea:focus {
+  border-color: var(--jx-accent);
+  box-shadow: 0 0 0 3px var(--jx-accent-soft-2);
+  outline: none;
+}
+
+.jx-input:disabled,
+.jx-textarea:disabled {
+  color: var(--jx-text-4);
+  background-color: var(--jx-surface-2);
+  cursor: not-allowed;
+}
+
+.jx-input.jx-invalid,
+.jx-textarea.jx-invalid {
+  border-color: var(--jx-danger);
+}
+
+.jx-input.jx-invalid:focus,
+.jx-textarea.jx-invalid:focus {
+  box-shadow: 0 0 0 3px var(--jx-danger-soft);
+}
+
+/* 等宽输入：密钥、地址 */
+.jx-input-mono {
+  font-family: var(--jx-font-mono);
+  font-size: var(--jx-fs-13);
+  letter-spacing: 0;
+}
+
+.jx-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--jx-text);
+  font-size: var(--jx-fs-13);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.jx-hint {
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+/* ---------- 滑块 ---------- */
+
+.jx-range {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.jx-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--jx-accent) var(--range-progress, 0%),
+    var(--jx-track) var(--range-progress, 0%)
+  );
+}
+
+.jx-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  appearance: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(14, 20, 36, 0.14),
+    0 1px 3px rgba(14, 20, 36, 0.25);
+  transition: box-shadow var(--jx-fast) var(--jx-ease);
+}
+
+.jx-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--jx-bg),
+    0 0 0 4px var(--jx-focus);
+}
+
+.jx-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- 标签页 ---------- */
+
+.jx-tabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jx-tab {
+  position: relative;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-3);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease);
+}
+
+.jx-tab:hover {
+  color: var(--jx-text);
+  background-color: var(--jx-hover);
+}
+
+.jx-tab[aria-selected='true'] {
+  color: var(--jx-text);
+  font-weight: 600;
+}
+
+.jx-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 2px;
+  left: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--jx-accent);
+}
+
+/* ---------- 分段选择 ---------- */
+
+.jx-segment {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--jx-surface-2);
+}
+
+.jx-segment-item {
+  min-width: 56px;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+}
+
+.jx-segment-item:hover {
+  color: var(--jx-text);
+}
+
+.jx-segment-item[aria-checked='true'],
+.jx-segment-item[aria-pressed='true'],
+.jx-segment-item[aria-selected='true'] {
+  color: var(--jx-text);
+  font-weight: 500;
+  background-color: var(--jx-raised);
+  box-shadow: var(--jx-shadow-soft);
+}
+
+/* ---------- 小标签 ---------- */
+
+.jx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--jx-radius-xs);
+  background-color: var(--jx-surface-2);
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-11);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.jx-chip-accent {
+  background-color: var(--jx-accent-soft);
+  color: var(--jx-accent-text);
+}
+
+.jx-chip-gold {
+  background-color: var(--jx-gold-soft);
+  color: var(--jx-gold-text);
+}
+
+.jx-chip-danger {
+  background-color: var(--jx-danger-soft);
+  color: var(--jx-danger);
+}
+
+/* ---------- 文字按钮与链接 ---------- */
+
+.jx-link {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--jx-accent-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jx-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jx-link:disabled {
+  color: var(--jx-text-4);
+  cursor: not-allowed;
+}
+
+.jx-link-quiet {
+  color: var(--jx-text-3);
+}
+
+.jx-link-quiet:hover:not(:disabled) {
+  color: var(--jx-text);
+}
+
+.jx-link-danger {
+  color: var(--jx-danger);
+}
+
+/* ---------- 通栏提示 ---------- */
+
+.jx-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 7px 16px;
+  background-color: var(--jx-surface-2);
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  text-align: center;
+}
+
+.jx-banner-warn {
+  background-color: var(--jx-gold-soft);
+  color: var(--jx-text);
+}
+
+.jx-banner-danger {
+  background-color: var(--jx-danger-soft);
+  color: var(--jx-danger);
+}
+
+/* ---------- 加载占位 ---------- */
+
+.jx-skeleton {
+  display: block;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-skeleton);
+  animation: jx-skeleton-breathe 1.6s var(--jx-ease) infinite alternate;
+}
+
+@keyframes jx-skeleton-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- 快捷键 ---------- */
+
+.jx-kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--jx-line-2);
+  color: var(--jx-text-3);
+  font-family: var(--jx-font-ui);
+  font-size: var(--jx-fs-11);
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- 只给读屏的文字 ---------- */
+
+.jx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

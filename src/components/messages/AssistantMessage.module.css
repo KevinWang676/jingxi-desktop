@@ -1,0 +1,218 @@
+/*
+ * 角色的一条消息：没有气泡，文字像正文一样排在头像与名字下面。
+ * 悬停或键盘聚焦时，下方浮出一排操作；最后一条始终显示。
+ */
+.message {
+  position: relative;
+
+  /* 叠在背景图上时，回答放进一张半透明的纸 */
+  :global(.has-wallpaper) & {
+    margin: 0 -16px 12px;
+    padding: 12px 16px 2px;
+    border-radius: var(--jx-radius-lg);
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+
+  &:hover .actions,
+  &:focus-within .actions {
+    opacity: 1;
+  }
+
+  :global(.ds-assistant-message-main-content) {
+    padding-bottom: 4px;
+  }
+}
+
+/* 同一位说话人接连几条：后面的不再重复头像与名字，贴得近一些 */
+.grouped {
+  margin-top: -6px;
+}
+
+/* 等待回答：头像下方三个轻轻呼吸的点 */
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding-left: 1px;
+}
+
+.waitingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--jx-text-3);
+  opacity: 0.25;
+  animation: fading 1.4s var(--jx-ease) infinite;
+
+  &:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+}
+
+@keyframes fading {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+}
+
+/* 排队中等状态说明：点的右边一行小字 */
+.waitingText {
+  margin-left: 6px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-13);
+}
+
+/* 开着深度思考时：排在「正在思考」下面单独一行，和标题的文字对齐 */
+.queuedLine {
+  display: block;
+  margin: -2px 0 4px 22px;
+  line-height: 20px;
+  animation: queued-in var(--jx-slow) var(--jx-ease-out) both;
+}
+
+@keyframes queued-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 回答还没开始就停下了：一行小字 */
+.stoppedEmpty {
+  margin-top: 2px;
+  font-size: var(--jx-fs-13);
+  line-height: 22px;
+  color: var(--jx-text-3);
+}
+
+/* 出错说明：一张安静的小条，带一个去处（重试、换密钥、去官网） */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--jx-danger-soft);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text);
+
+  > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--jx-danger);
+  }
+
+  > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  :global(.has-wallpaper) & {
+    background-color: color-mix(in srgb, var(--jx-danger) 12%, var(--jx-bg));
+  }
+}
+
+.noticeAction {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--jx-accent-text);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:disabled {
+    color: var(--jx-text-4);
+    cursor: not-allowed;
+  }
+}
+
+.bottom {
+  position: relative;
+  /* 图标按钮自带 6px 的内边距：左移让图标与正文左缘对齐 */
+  left: -6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+  padding-top: 2px;
+  padding-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--jx-fast) var(--jx-ease);
+}
+
+.alwaysShow {
+  opacity: 1;
+}
+
+.continueButton {
+  margin-left: 4px;
+}
+
+/* 来源汇总：几个站点图标加「N 个网页」，点开右侧的来源面板 */
+.summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 4px 10px 4px 5px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-surface-2);
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+  --search-row-site-logo-color: var(--jx-surface-2);
+
+  > span:first-child {
+    margin-left: 0;
+  }
+
+  > span:last-child {
+    margin-left: 6px;
+  }
+
+  &:hover,
+  &.summaryActive {
+    background-color: var(--jx-surface-3);
+    color: var(--jx-text);
+    --search-row-site-logo-color: var(--jx-surface-3);
+  }
+}

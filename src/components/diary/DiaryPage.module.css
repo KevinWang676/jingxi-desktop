@@ -1,0 +1,653 @@
+/*
+ * 日记页：月历是界面，日记那一页是纸。
+ * 纸与墨是这一页自己的变量，定义在页面根上（深色主题里纸仍是纸，只是暗一点，不刺眼；与官网首页的日记一致）：
+ *   --diary-paper    那一页纸的底色
+ *   --diary-paper-2  纸上嵌着的一块（「这里不对」列出的记忆）
+ *   --diary-ink      正文的墨色；--diary-ink-2 / -3 是日期旁的小字与按钮
+ *   --diary-rule     本子上的格线
+ * 纸上的控件（底部那排文字按钮、列出的记忆）挂在 .jx-light 上，按浅色排，不随主题变暗。心情的颜色见 moods.css。
+ */
+.page {
+  --diary-paper: var(--jx-page);
+  --diary-paper-2: #eee7da;
+  --diary-ink: var(--jx-page-ink);
+  /* 日期旁的小字与按钮：在两种纸色上都不低于 4.5:1 */
+  --diary-ink-2: #535a67;
+  --diary-ink-3: #5b6270;
+  --diary-rule: rgba(31, 36, 48, 0.085);
+  --diary-rule-strong: rgba(31, 36, 48, 0.14);
+  --diary-edge:
+    0 0 0 1px rgba(31, 36, 48, 0.04), 0 1px 2px rgba(31, 36, 48, 0.04),
+    0 18px 40px -22px rgba(31, 36, 48, 0.28);
+  --diary-font: var(--jx-font-kai);
+  /* 正文字号随「文字大小」一起换档；楷体字面小，乘上 --jx-kai-scale 与界面字等大 */
+  --diary-size: calc(var(--jx-fs-17) * var(--jx-kai-scale));
+  /* 行高约两倍字号：楷体在纸上读，比对话更松一点 */
+  --diary-line: calc(var(--jx-fs-17) * 2);
+
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  background: var(--jx-bg);
+}
+
+:global(body[data-ds-dark-theme]) .page {
+  /* 夜里的纸：同一种暖色，压暗两档，像台灯下的纸，在夜海里不刺眼。
+     小字和纸上的控件跟着加深，在这张纸上仍不低于 4.5:1（正文 10:1） */
+  --diary-paper: #d6cfc0;
+  --diary-paper-2: #cdc6b6;
+  --diary-ink-2: #444a56;
+  --diary-ink-3: #4a505c;
+  --diary-rule: rgba(31, 36, 48, 0.1);
+  --diary-rule-strong: rgba(31, 36, 48, 0.16);
+  --diary-edge: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 24px 56px -24px rgba(0, 0, 0, 0.8);
+
+  /* 纸上的控件按浅色排（.jx-light），在压暗的纸上把灰字、蓝字和红字也压深一点 */
+  .paper {
+    --jx-text-2: #464c58;
+    --jx-text-3: #4a505c;
+    --jx-accent-text: #2b45d0;
+    --jx-danger: #9a2b22;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 calc(16px + var(--titlebar-right)) 0 28px;
+}
+
+.heading {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: var(--jx-fs-16);
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--jx-text);
+}
+
+/* 边栏收起时，左上角浮着展开与新对话按钮：标题让出位置 */
+.withCollapsedSider {
+  margin-left: calc(var(--jx-collapsed-left) + var(--jx-collapsed-width) - 4px);
+}
+
+/* 换着看谁的日记：一排小头像，选中的有一圈描边 */
+.owners {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 没选中的头像保持原色、略小一号，一眼认得出是谁；选中的放回原大，外面一圈鲸蓝 */
+.owner {
+  display: flex;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: scale(0.86);
+  transition:
+    transform var(--jx-fast) var(--jx-ease),
+    border-color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    border-color: var(--jx-line-strong);
+  }
+}
+
+.ownerActive,
+.ownerActive:hover {
+  border-color: var(--jx-accent);
+  transform: none;
+}
+
+.scroll {
+  flex: 1 0 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 宽窗口：左边月历，右边一页日记 */
+.spread {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 8px 28px 64px;
+}
+
+.side {
+  position: sticky;
+  top: 8px;
+  flex-shrink: 0;
+  width: 264px;
+}
+
+/* 一页纸的宽度有上限：正文一行三十来个字，读起来不累 */
+.main {
+  flex: 1 0 0;
+  min-width: 0;
+  max-width: 700px;
+}
+
+/* 窄窗口与「只看收藏」：一列 */
+.column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 4px 16px 48px;
+}
+
+/* ---------- 月历 ---------- */
+
+.calendar {
+  padding: 12px 12px 10px;
+  border: 1px solid var(--jx-line-2);
+  border-radius: var(--jx-radius-lg);
+}
+
+.calendarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.calendarMonth {
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-16) * var(--jx-kai-scale));
+  line-height: 24px;
+  letter-spacing: 0.04em;
+  color: var(--jx-text);
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekdays {
+  margin-bottom: 2px;
+  font-size: var(--jx-fs-11);
+  line-height: 22px;
+  text-align: center;
+  color: var(--jx-text-3);
+}
+
+.days {
+  row-gap: 2px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 40px;
+  padding: 2px 0 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-hover);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+}
+
+/* 今天：一圈细线，不和选中的底色抢 */
+.dayToday {
+  box-shadow: inset 0 0 0 1px var(--jx-line-strong);
+}
+
+.daySelected,
+.daySelected:hover:not(:disabled) {
+  background-color: var(--jx-accent-soft-2);
+  color: var(--jx-accent-text);
+  box-shadow: none;
+}
+
+.daySelected > :first-child {
+  font-weight: 600;
+}
+
+.dayFuture {
+  color: var(--jx-text-4);
+  cursor: default;
+}
+
+/* 写了日记的日子：一颗心情颜色的小圆点；没写的日子留出同样的位置，数字不会上下跳 */
+.dayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* 还没读的：外面多一圈金色 */
+.dayDotUnread {
+  box-shadow:
+    0 0 0 1.5px var(--jx-bg),
+    0 0 0 3px var(--jx-gold);
+}
+
+.calendarFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 6px 0;
+  border-top: 1px solid var(--jx-line);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.link {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--jx-accent-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- 一页日记 ---------- */
+
+.paper {
+  position: relative;
+  box-sizing: border-box;
+  padding: 36px 44px 14px;
+  border-radius: 6px 16px 16px 6px;
+  background-color: var(--diary-paper);
+  box-shadow: var(--diary-edge);
+  color: var(--diary-ink);
+  transition: opacity var(--jx-slow) var(--jx-ease);
+
+  /* 左缘一道很淡的装订线，像从本子上翻开的一页 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 14px;
+    width: 1px;
+    background-color: var(--diary-rule);
+    pointer-events: none;
+  }
+}
+
+.paperBusy .text,
+.paperBusy .title {
+  opacity: 0.4;
+}
+
+.paperHead {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--diary-rule-strong);
+}
+
+.dateRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.date {
+  margin: 0;
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-24) * var(--jx-kai-scale));
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--diary-ink);
+}
+
+.mood {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--diary-ink-2);
+
+  svg {
+    position: relative;
+    top: 1px;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-top: 4px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--diary-ink-2);
+}
+
+.lunar {
+  font-size: var(--jx-fs-12);
+  color: var(--diary-ink-3);
+}
+
+/* 标题：楷体，只放大不加粗（楷体没有粗体，硬加粗会糊） */
+.title {
+  margin: 0 0 calc(var(--diary-line) * 0.25);
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-20) * var(--jx-kai-scale));
+  line-height: var(--diary-line);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--diary-ink);
+}
+
+/* 正文：楷体，行距固定；每一行下面一道格线，和行距对齐，像本子上的横格 */
+.text {
+  font-family: var(--diary-font);
+  font-size: var(--diary-size);
+  line-height: var(--diary-line);
+  color: var(--diary-ink);
+  background-image: linear-gradient(
+    to top,
+    var(--diary-rule) 0,
+    var(--diary-rule) 1px,
+    transparent 1px
+  );
+  background-size: 100% var(--diary-line);
+  /* 格线往上挪一点，落在字脚下面，像写在横格上 */
+  background-position: 0 calc(var(--diary-line) * -0.15);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+    text-indent: 2em;
+  }
+}
+
+.signature {
+  margin-top: calc(var(--diary-line) * 0.5);
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-15) * var(--jx-kai-scale));
+  line-height: var(--diary-line);
+  text-align: right;
+  color: var(--diary-ink-2);
+}
+
+/* 对这一篇可以做的事：一排安静的文字按钮，在纸的下沿 */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--diary-rule);
+
+  /* 文字和上面的正文左右对齐；按钮的悬停底色向外多出一点 */
+  > :first-child {
+    margin-left: -10px;
+  }
+
+  > :last-child {
+    margin-right: -10px;
+  }
+}
+
+.action,
+.working {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--diary-ink-2);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.action {
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(31, 36, 48, 0.06);
+    color: var(--diary-ink);
+  }
+
+  &:disabled {
+    color: #9a9ea8;
+    cursor: default;
+  }
+}
+
+.actionActive,
+.actionActive:hover:not(:disabled) {
+  color: var(--jx-accent-text);
+}
+
+/* 「回应这篇」：纸上唯一要紧的一件事，钢笔水的蓝 */
+.actionMain {
+  color: var(--jx-accent-text);
+  font-weight: 500;
+}
+
+/* 「⋯」靠在最右边 */
+.more {
+  margin-left: auto;
+}
+
+.working {
+  color: var(--diary-ink-3);
+}
+
+/* ---------- 没有日记可看的时候：一页空着的纸 ---------- */
+
+.blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 320px;
+  padding: 36px 44px;
+  border: 1px dashed var(--jx-line-strong);
+  border-radius: 6px 16px 16px 6px;
+}
+
+.blankDate {
+  align-self: flex-start;
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-20) * var(--jx-kai-scale));
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--jx-text-2);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: auto;
+  padding: 56px 0;
+  font-family: var(--diary-font);
+  font-size: calc(var(--jx-fs-16) * var(--jx-kai-scale));
+  line-height: 1.75;
+  text-align: center;
+  color: var(--jx-text-2);
+  text-wrap: balance;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- 时间线 ---------- */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 20px;
+
+  /* 贯穿各篇的一条细线 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: 12px;
+    left: 4px;
+    width: 1px;
+    background-color: var(--jx-line-2);
+  }
+
+  .paper {
+    padding: 24px 22px 10px 26px;
+  }
+
+  .paper::before {
+    left: 10px;
+  }
+
+  .date {
+    font-size: calc(var(--jx-fs-20) * var(--jx-kai-scale));
+  }
+}
+
+.timelineItem {
+  position: relative;
+}
+
+.timelineDot {
+  position: absolute;
+  top: 34px;
+  left: -20px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--jx-bg);
+  border-radius: 50%;
+  box-sizing: content-box;
+  transform: translateX(-2px);
+}
+
+.timelineMore {
+  align-self: center;
+  padding: 6px 0;
+  font-size: var(--jx-fs-13);
+}
+
+/* ---------- 弹窗 ---------- */
+
+.confirmActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+
+.shareDialog {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.shareHint {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+/* 预览：卡片放在一张浅浅的台面上，四周留白，看得出它是一张图 */
+.sharePreview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 220px;
+  max-height: min(60vh, 640px);
+  padding: 16px;
+  overflow-y: auto;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-surface-2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: var(--jx-shadow-soft);
+  }
+
+  > svg,
+  > span {
+    margin: auto;
+    padding: 80px 0;
+    color: var(--jx-text-3);
+  }
+}
+
+@media not all and (min-width: 768px) {
+  /* 窄窗口没有角色栏：标题给 macOS 的红绿灯让位 */
+  .header {
+    height: 48px;
+    padding-left: max(16px, calc(var(--titlebar-left) + 4px));
+  }
+}
+
+@media (max-width: 479px) {
+  .timeline .paper {
+    padding-inline: 18px 16px;
+  }
+
+  .timeline .paper::before {
+    left: 7px;
+  }
+
+  .actions > :last-child {
+    margin-left: 0;
+  }
+}

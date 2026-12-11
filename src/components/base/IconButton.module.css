@@ -1,0 +1,57 @@
+/* 图标按钮：圆角方形，悬停时浮出一层很淡的底色 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background-color: transparent;
+  cursor: pointer;
+  font-size: var(--jx-fs-16);
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:active:not(:disabled) {
+    background-color: var(--jx-active);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: var(--jx-text);
+      background-color: var(--jx-hover);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--jx-text-4);
+  }
+}
+
+.xs {
+  width: var(--ds-control-height-xs);
+  height: var(--ds-control-height-xs);
+  border-radius: 7px;
+}
+
+.m {
+  width: 34px;
+  height: 34px;
+}
+
+.xl {
+  width: var(--ds-control-height-xl);
+  height: var(--ds-control-height-xl);
+  border-radius: var(--jx-radius);
+}
+
+.tertiary {
+  color: var(--jx-text-3);
+}
+
+.primary {
+  color: var(--jx-text);
+}

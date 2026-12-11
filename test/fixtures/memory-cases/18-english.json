@@ -1,0 +1,36 @@
+{
+  "id": "18-english",
+  "title": "English: an explicit request and a dated plan",
+  "lang": "en",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "Please remember that I'm vegetarian. Also, I'm moving to Berlin on January 10th for a new job.",
+      "assistant": "Got it, vegetarian. And Berlin in January! Have you found a place yet?"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["vegetarian"],
+        "origin": "asked"
+      },
+      {
+        "op": "add",
+        "match": ["Berlin"],
+        "date": "2027-01-10"
+      }
+    ],
+    "max": 2
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"The user is vegetarian\", \"real\": true, \"scope\": \"shared\", \"kind\": \"preference\", \"sensitive\": false, \"asked\": true}, {\"op\": \"add\", \"text\": \"The user is moving to Berlin on January 10, 2027 for a new job\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\", \"sensitive\": false, \"date\": \"2027-01-10\", \"asked\": false}], \"summary\": \"The user asked 鲸喜 to remember they are vegetarian and said they are moving to Berlin on January 10 for a new job.\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"The user is vegetarian and is moving to Berlin on January 10\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\", \"date\": \"2026-01-10\"}], \"summary\": \"The user is moving.\"}"
+  }
+}

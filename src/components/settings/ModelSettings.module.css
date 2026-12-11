@@ -1,0 +1,435 @@
+/* 「密钥与服务」：鲸喜密钥、模型、联网搜索三个区块，区块之间隔开一段，不画分隔线 */
+.section {
+  flex-shrink: 0;
+  padding: 4px 0 6px;
+
+  & + & {
+    margin-top: 26px;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--jx-fs-14);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.sectionDescription {
+  margin-top: 2px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.sectionStatus {
+  margin-top: 8px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+/* 叠在其他文字样式上使用：提高一档优先级，颜色不被后面的规则盖掉 */
+.statusError.statusError {
+  color: var(--jx-danger);
+}
+
+/* ---------- 鲸喜密钥：整页里唯一的一张卡 ---------- */
+
+.keyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 16px 18px 18px;
+  border-radius: var(--jx-radius-lg);
+  background-color: var(--jx-surface-2);
+}
+
+.keyStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 36px;
+}
+
+.keyChip {
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--jx-fs-12);
+  font-weight: 500;
+}
+
+.keyStatusText {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+}
+
+.keyActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.keyButton {
+  flex-shrink: 0;
+}
+
+.keyLink {
+  flex-shrink: 0;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+.keyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  > input {
+    flex: 1 0 200px;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* 密钥输入框：右端嵌着「显示 / 隐藏」，文字不会跑到它底下 */
+.secret {
+  position: relative;
+  display: flex;
+  flex: 1 0 200px;
+  min-width: 0;
+
+  > input {
+    width: 100%;
+    padding-right: 38px;
+  }
+}
+
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+}
+
+.keyHint {
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+/* 今天的用量：三条细线，数字等宽对齐 */
+.usages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--jx-line);
+}
+
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.usageHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+.usageLabel {
+  font-weight: 600;
+}
+
+.usageCount {
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-13);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.usageTrack {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--jx-track);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    /* 浅色用鲸蓝，深色用亮一档的蓝（--jx-accent-text 在深色下即是） */
+    background-color: var(--jx-accent);
+    transition: width var(--jx-slow) var(--jx-ease);
+
+    [data-ds-dark-theme] & {
+      background-color: var(--jx-accent-text);
+    }
+  }
+
+  /* 用完了：换成金色，提醒但不报错（与官网一致） */
+  span.usageFull {
+    background-color: var(--jx-gold);
+  }
+}
+
+/* ---------- 模型：单选列表，行与行之间一条细线 ---------- */
+
+.providers {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+
+  & + & {
+    box-shadow: inset 0 1px 0 0 var(--jx-line);
+  }
+}
+
+.providerSelect {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 8px 10px 2px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .radio {
+    border-color: var(--jx-accent);
+  }
+}
+
+.radio {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--jx-control-border);
+  border-radius: 50%;
+  color: #fff;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    border-color var(--jx-fast) var(--jx-ease);
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .providerActive & {
+    border-color: var(--jx-accent);
+    background-color: var(--jx-accent);
+  }
+}
+
+.providerText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.providerName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+
+  .providerActive & {
+    font-weight: 500;
+  }
+}
+
+.providerMeta {
+  overflow: hidden;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.providerActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.addProvider.addProvider {
+  margin: 6px 0 0 -10px;
+  padding: 0 12px 0 10px;
+  color: var(--jx-accent-text);
+
+  &:hover:not(:disabled) {
+    color: var(--jx-accent-text);
+    background-color: var(--jx-accent-soft);
+  }
+}
+
+/* ---------- 联网搜索 ---------- */
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.searchInput.searchInput {
+  flex: 1 0 180px;
+  width: auto;
+}
+
+.searchSelect {
+  flex-shrink: 0;
+}
+
+.searchSave {
+  flex-shrink: 0;
+}
+
+/* ---------- 新增 / 编辑模型服务的弹窗 ---------- */
+
+.editor {
+  width: 520px;
+  max-height: calc(100dvh - 32px);
+}
+
+.editorMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  /* 留出焦点光晕的位置，再把滚动条放到弹窗边上 */
+  margin: 0 -24px;
+  padding: 4px 24px;
+  overflow-y: auto;
+  color: var(--jx-text);
+}
+
+.editorFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.editorStatus {
+  flex: 1 1 160px;
+  min-width: 0;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+}
+
+.presetList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--jx-line-strong);
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-12);
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    border-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+  }
+}
+
+.presetActive,
+.presetActive:hover {
+  border-color: var(--jx-accent-line);
+  background-color: var(--jx-accent-soft);
+  color: var(--jx-accent-text);
+}
+
+.field {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 12px;
+}
+
+.fieldLabel {
+  font-weight: 500;
+}
+
+.fieldHint {
+  margin-top: 6px;
+}
+
+/* 候选模型的下拉箭头由系统绘制，跟随主题 */
+.modelInput::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  .fieldLabel {
+    margin-bottom: 2px;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .fieldRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

@@ -1,0 +1,47 @@
+/*
+ * 休息提醒：浮在对话标题栏下方正中的一张小卡片，不占版面、不把对话往下推；点叉关掉。
+ * 是界面在说话，不是角色：界面字体，不用警示色。
+ */
+.banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 40px;
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--jx-radius-pill);
+  background-color: var(--jx-raised);
+  box-shadow: var(--jx-shadow);
+  color: var(--jx-text);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  transform: translateX(-50%);
+  animation: banner-enter var(--jx-slow) var(--jx-ease-out);
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@keyframes banner-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+
+/* 窄窗口：顶栏下面，左右留边 */
+@media not all and (min-width: 768px) {
+  .banner {
+    top: 60px;
+    border-radius: var(--jx-radius-lg);
+  }
+}

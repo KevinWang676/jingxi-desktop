@@ -1,0 +1,376 @@
+/*
+ * 对话列表：角色名、开启新对话、按时间分组的对话，底部是全局入口（记忆、设置……）。
+ * 用比对话区略深一档的底色分区，不画分隔线。
+ */
+.sider {
+  /* 定位后才会叠在顶部那条拖动窗口的区域之上，靠上的按钮才点得到 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--jx-sider-width);
+  height: 100%;
+  padding: 0 10px;
+  background-color: var(--jx-sidebar);
+  /* 底部入口上小圆点外圈的颜色（见 DiaryNavButton） */
+  --jx-nav-ground: var(--jx-sidebar);
+
+  :global(.has-wallpaper) & {
+    background-color: color-mix(in srgb, var(--jx-sidebar) 80%, transparent);
+    backdrop-filter: blur(28px) saturate(1.4);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: 56px;
+  /* 名字与下面的条目文字左对齐；macOS 的红绿灯只越过角色栏两三个像素，碰不到它 */
+  padding: 0 0 0 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.appName {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--jx-fs-16);
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jx-text);
+}
+
+/* 开启新对话：一行安静的按钮，像一张等着落笔的纸条 */
+.newChat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--jx-surface);
+  box-shadow: var(--jx-shadow-soft);
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    box-shadow:
+      var(--jx-shadow-soft),
+      0 0 0 1px var(--jx-line-2);
+  }
+
+  &:active {
+    background: var(--jx-surface-2);
+  }
+
+  [data-ds-dark-theme] & {
+    background: var(--jx-surface-2);
+    box-shadow: none;
+
+    &:hover {
+      background: var(--jx-surface-3);
+    }
+  }
+}
+
+.newChatIcon {
+  display: flex;
+  color: var(--jx-accent-text);
+}
+
+/* 快捷键提示靠右，淡一档 */
+.newChatHint {
+  margin-left: auto;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  font-weight: 400;
+}
+
+.listWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+}
+
+.list {
+  height: 100%;
+  margin: 0 -10px;
+  padding: 0 10px 12px;
+  overflow-y: auto;
+  scrollbar-color: var(--scroll-color) transparent;
+  /* 列表滑到底部入口时淡出，不用分隔线 */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+}
+
+.section {
+  position: relative;
+  margin-top: 14px;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.sectionHeader {
+  position: sticky;
+  top: 0;
+  z-index: var(--jx-z-sticky);
+  padding: 4px 10px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+  background-color: var(--jx-sidebar);
+  user-select: none;
+
+  /* 半透明侧边栏上不再吸顶：没有不透明底色可以遮住滚过的条目 */
+  :global(.has-wallpaper) & {
+    position: static;
+    background-color: transparent;
+  }
+}
+
+.empty {
+  padding: 6px 10px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+  user-select: none;
+  text-wrap: balance;
+}
+
+/*
+ * 底部的入口，一行一个：图标 + 文字。新增入口沿用同样的结构（button.settings > .settingsIcon + .settingsLabel）
+ * 就会自动排进来，收起状态下也会出现在角色栏底部。
+ */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 6px 0 10px;
+}
+
+.settings {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  &:active {
+    background-color: var(--jx-active);
+  }
+
+  &[aria-current='page'],
+  &[aria-pressed='true'] {
+    background-color: var(--jx-selected);
+    color: var(--jx-text);
+  }
+}
+
+.settingsIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.settingsLabel {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--jx-fs-14);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: inherit;
+}
+
+/*
+ * 收起：对话列表让出位置，只留底部的入口，缩成一列图标叠在角色栏底部。
+ * 文字变成悬停、聚焦时出现的提示，读屏照常读到。
+ */
+.siderCollapsed {
+  position: static;
+  width: 0;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+
+  .top,
+  .newChat,
+  .listWrap {
+    display: none;
+  }
+
+  .bottom {
+    --jx-nav-ground: var(--jx-rail);
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    /* 盖在日记、记忆这些整页之上（它们是 15）：悬停时伸出来的名字不被挡住 */
+    z-index: 25;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    width: var(--jx-rail-width);
+    padding: 8px 0 12px;
+  }
+
+  .settings {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+  }
+
+  .settingsIcon {
+    width: 20px;
+    height: 20px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .settingsLabel {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 10px);
+    z-index: var(--jx-z-menu);
+    overflow: visible;
+    padding: 5px 9px;
+    border-radius: var(--jx-radius-s);
+    background-color: var(--jx-tooltip-bg);
+    color: var(--jx-tooltip-text);
+    font-size: var(--jx-fs-12);
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity var(--jx-fast) var(--jx-ease);
+  }
+
+  .settings:hover .settingsLabel,
+  .settings:focus-visible .settingsLabel {
+    opacity: 1;
+  }
+}
+
+/* 收起后对话区左上角的两个按钮：展开列表、开启新对话 */
+.collapsed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin-left: var(--jx-collapsed-left);
+}
+
+.collapsedGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  :global(.has-wallpaper) & {
+    padding: 3px;
+    border-radius: var(--jx-radius);
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--jx-z-drawer);
+  display: flex;
+  box-shadow: var(--jx-shadow);
+  animation: drawer-enter var(--jx-slow) var(--jx-ease-out);
+}
+
+.drawerMask {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--jx-z-drawer) - 1);
+  background-color: var(--jx-overlay);
+  animation: mask-enter var(--jx-slow) var(--jx-ease);
+}
+
+.mobile {
+  width: 264px;
+  /* 左边还有 64px 的角色栏，右边留出点击关闭的空白 */
+  max-width: calc(100vw - var(--jx-rail-width) - 48px);
+}
+
+.deleteTitle {
+  margin-bottom: 6px;
+  color: var(--jx-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes mask-enter {
+  from {
+    opacity: 0;
+  }
+}

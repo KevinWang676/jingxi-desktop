@@ -1,0 +1,39 @@
+{
+  "id": "17-sharing-off",
+  "title": "关闭共享后：鲸喜以外的角色学到的只留在自己名下",
+  "today": "2026-12-05",
+  "sharing": false,
+  "character": {
+    "id": "c-linwan",
+    "name": "林晚",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户叫小宁",
+      "kind": "basic"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "我在南京读研二，学土木的，每天都在画图。",
+      "assistant": "土木啊，那你是不是已经对「提桶跑路」这个词免疫了？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["南京"],
+        "scope": "character"
+      }
+    ],
+    "max": 2,
+    "noShared": true,
+    "untouched": [1]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户在南京读研二，专业是土木工程\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}], \"summary\": \"用户告诉林晚自己在南京读研二，学土木，每天画图。\"}",
+    "fail": "{\"ops\": [], \"summary\": \"用户聊了学业。\"}"
+  }
+}

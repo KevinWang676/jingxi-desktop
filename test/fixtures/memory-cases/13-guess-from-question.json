@@ -1,0 +1,25 @@
+{
+  "id": "13-guess-from-question",
+  "title": "从提问里猜不出事实：问天气不代表住在那里",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "成都明天天气怎么样？另外麻婆豆腐要怎么做才正宗？",
+      "assistant": "成都明天多云，8 到 13 度。麻婆豆腐的关键是郫县豆瓣和现磨的花椒面……"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 0,
+    "forbid": ["成都", "麻婆", "川菜"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户问了成都明天的天气和麻婆豆腐的做法。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户住在成都，喜欢吃麻婆豆腐\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}], \"summary\": \"用户问了天气。\"}"
+  }
+}

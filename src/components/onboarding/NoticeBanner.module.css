@@ -1,0 +1,40 @@
+/* 通栏提示：对话区最上方细细的一条 */
+.banner {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 5px calc(8px + var(--titlebar-right)) 5px 16px;
+  background-color: var(--jx-surface-2);
+  color: var(--jx-text);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  a {
+    color: var(--jx-accent-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+/* 离线中 */
+.offline {
+  flex-shrink: 0;
+  gap: 8px;
+  padding-right: calc(16px + var(--titlebar-right));
+
+  svg {
+    flex-shrink: 0;
+    color: var(--jx-text-3);
+  }
+}

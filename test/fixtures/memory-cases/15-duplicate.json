@@ -1,0 +1,31 @@
+{
+  "id": "15-duplicate",
+  "title": "已经记得的事再说一遍：不动",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户叫小宁，在上海做平面设计师",
+      "kind": "basic"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "是我，小宁。今天又被甲方改了八版稿子，做设计真难。",
+      "assistant": "八版……甲方是不是最后又说「还是第一版好」？"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 0,
+    "untouched": [1]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户小宁吐槽今天被甲方改了八版稿子。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户叫小宁，是一名设计师\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}], \"summary\": \"用户吐槽甲方。\"}"
+  }
+}

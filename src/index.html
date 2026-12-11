@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- 样式表加载之前的底色与 theme.css 的 --jx-bg 一致：深色主题下打开窗口不闪白（主进程按保存的主题设好了 prefers-color-scheme） -->
+    <style>
+      html {
+        background: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        html {
+          background: #0e1424;
+        }
+      }
+    </style>
+    <title>鲸喜日记</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

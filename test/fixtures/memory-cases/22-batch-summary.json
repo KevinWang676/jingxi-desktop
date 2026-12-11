@@ -1,0 +1,47 @@
+{
+  "id": "22-batch-summary",
+  "title": "一整段对话一起提炼，并写下摘要",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "我叫阿澈，在广州读大三，学计算机的。",
+      "assistant": "阿澈你好呀。大三了，是不是开始被问「考研还是工作」了？"
+    },
+    {
+      "user": "别提了。对了我最近在追《葬送的芙莉莲》，太好看了。",
+      "assistant": "芙莉莲数花田魔法那段我能看十遍。你最喜欢哪个角色？"
+    },
+    {
+      "user": "费伦吧。哦对，我还养了只仓鼠，叫花生。",
+      "assistant": "花生！它晚上跑轮子吵不吵？"
+    },
+    {
+      "user": "超吵。明天还有早八，我先睡了，晚安。",
+      "assistant": "晚安，替我跟花生也说一声。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["阿澈"],
+        "scope": "shared"
+      },
+      {
+        "op": "add",
+        "match": ["仓鼠|花生"]
+      }
+    ],
+    "max": 4,
+    "summary": ["芙莉莲|仓鼠|花生|阿澈|广州"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户叫阿澈，在广州读大三，专业是计算机\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户养了一只叫花生的仓鼠，晚上跑轮子很吵\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户喜欢动画《葬送的芙莉莲》，最喜欢的角色是费伦\", \"real\": true, \"scope\": \"shared\", \"kind\": \"preference\", \"sensitive\": false}], \"summary\": \"用户阿澈第一次向鲸喜介绍自己：在广州读大三，学计算机，在追《葬送的芙莉莲》，养了只叫花生的仓鼠。因为第二天有早课，道了晚安。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户叫阿澈\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}]}"
+  }
+}

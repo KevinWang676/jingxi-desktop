@@ -1,0 +1,40 @@
+{
+  "id": "06-forget-request",
+  "title": "用户要求忘掉：删除对应的记忆",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户正在准备 2026 年 12 月的考研初试",
+      "kind": "plan"
+    },
+    {
+      "text": "用户喜欢喝冰美式",
+      "kind": "preference"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "把我之前说在准备考研的事忘掉吧，我不考了，以后也别再提。",
+      "assistant": "好，不提了。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "delete",
+        "target": 1
+      }
+    ],
+    "max": 2,
+    "untouched": [2]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"delete\", \"id\": 1, \"asked\": true}], \"summary\": \"用户让鲸喜忘掉考研的事，说不考了，以后也不要再提。\"}",
+    "fail": "{\"ops\": [], \"summary\": \"用户说不考研了。\"}"
+  }
+}

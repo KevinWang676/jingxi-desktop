@@ -1,0 +1,68 @@
+/*
+ * 求助卡片：在那一轮对话下面，安静的一张卡。是应用在说话，不是角色：界面字体、没有头像，
+ * 和角色那种贴在底色上的正文明显不同；不用警示色，号码清楚、可以选中复制。和对话的宽度对齐。
+ */
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 24px;
+  padding: 16px 10px 14px 18px;
+  border: 1px solid var(--jx-line-2);
+  border-radius: var(--jx-radius-lg);
+  background-color: var(--jx-surface);
+  color: var(--jx-text);
+  font-family: var(--jx-font-ui);
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+
+  :global(.has-wallpaper) & {
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+.body {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.lead {
+  margin-bottom: 10px;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+  }
+
+  span {
+    color: var(--jx-text-2);
+  }
+
+  strong {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    user-select: text;
+  }
+}
+
+.emergency {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--jx-line);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-2);
+}

@@ -1,0 +1,156 @@
+/*
+ * 对话标题栏：头像、名字、一句话，右侧是朗读、背景与档案面板的开关。
+ * 顶部有一层这个角色自己的色调，向下淡出，像水面透下来的一点光。
+ */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  height: 56px;
+  padding: 0 calc(12px + var(--titlebar-right)) 0 12px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(to bottom, var(--jx-tint-wash-2), var(--jx-tint-wash) 45%, transparent),
+    var(--jx-bg);
+
+  :global(.has-wallpaper) & {
+    background: none;
+  }
+}
+
+/* 无痕聊天：不染角色的色调，换一层素净的灰，底边一道虚线——这里说的话不留下来 */
+.headerIncognito {
+  background:
+    linear-gradient(to bottom, var(--jx-active), var(--jx-hover) 45%, transparent), var(--jx-bg);
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-bottom: 1px dashed var(--jx-line-strong);
+    pointer-events: none;
+  }
+
+  :global(.has-wallpaper) & {
+    background: none;
+  }
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 520px;
+  padding: 5px 12px 5px 6px;
+  border: none;
+  border-radius: var(--jx-radius);
+  background: none;
+  color: var(--jx-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+  }
+
+  &:active {
+    background-color: var(--jx-active);
+  }
+
+  :global(.has-wallpaper) & {
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--jx-fs-15);
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tagline {
+  overflow: hidden;
+  font-size: var(--jx-fs-12);
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jx-text-2);
+}
+
+/* 无痕聊天的标记：一只闭着的眼睛加两个字，安静但一眼能认出来 */
+.incognito {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-active);
+  font-size: var(--jx-fs-12);
+  color: var(--jx-text);
+  white-space: nowrap;
+  user-select: none;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  :global(.has-wallpaper) & {
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+/* 故事模式的标记：和无痕的标记同样大小，染上角色的色调 */
+.story {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-tint-wash-2);
+  font-size: var(--jx-fs-12);
+  color: var(--jx-tint-text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 边栏收起时，左上角浮着「展开」与「新对话」两个按钮：标题让出位置 */
+.withCollapsedSider {
+  margin-left: calc(var(--jx-collapsed-left) + var(--jx-collapsed-width) - 4px);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+
+  :global(.has-wallpaper) & {
+    padding: 3px;
+    border-radius: var(--jx-radius);
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}

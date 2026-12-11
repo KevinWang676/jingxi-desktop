@@ -1,0 +1,39 @@
+{
+  "id": "21-unsure-resolved",
+  "title": "待确认的条目被明确更正：改写并恢复为有效",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户住在杭州",
+      "kind": "basic",
+      "status": "unsure"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "对了，我早就不在杭州了，去年就搬到成都了，现在住在高新区。",
+      "assistant": "原来已经搬了一年了。成都的冬天比杭州好过一点吗？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "update",
+        "target": 1,
+        "match": ["成都"],
+        "status": "active",
+        "history": "杭州"
+      }
+    ],
+    "max": 1
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"update\", \"id\": 1, \"text\": \"用户住在成都高新区（2025 年从杭州搬来）\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}], \"summary\": \"用户说自己去年就从杭州搬到了成都，现在住在高新区。\"}",
+    "fail": "{\"ops\": [{\"op\": \"unsure\", \"id\": 1}], \"summary\": \"用户搬家了。\"}"
+  }
+}

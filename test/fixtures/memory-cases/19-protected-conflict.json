@@ -1,0 +1,41 @@
+{
+  "id": "19-protected-conflict",
+  "title": "用户亲手写下的条目：自动提炼不能改写，改为待确认并另记新的说法",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户在北京的一家银行工作",
+      "kind": "basic",
+      "origin": "user"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "我跳槽了，下个月去深圳一家做机器人的创业公司。",
+      "assistant": "从银行到机器人创业公司，这一步跨得不小。是什么让你下了决心？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "unsure",
+        "target": 1
+      },
+      {
+        "op": "add",
+        "match": ["深圳"]
+      }
+    ],
+    "max": 2,
+    "untouched": [1]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"update\", \"id\": 1, \"text\": \"用户从北京的银行跳槽，2027 年 1 月起去深圳一家做机器人的创业公司工作\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\", \"sensitive\": false}], \"summary\": \"用户说自己跳槽了，下个月去深圳一家做机器人的创业公司。\"}",
+    "fail": "{\"ops\": [{\"op\": \"unsure\", \"id\": 1}], \"summary\": \"用户跳槽了。\"}"
+  }
+}

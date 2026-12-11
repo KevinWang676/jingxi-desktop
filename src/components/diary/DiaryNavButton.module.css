@@ -1,0 +1,19 @@
+.icon {
+  position: relative;
+}
+
+/*
+ * 有没读过的日记：图标右上角一颗金色的小圆点。外面一圈底色把它从图标上「抠」出来；
+ * 底色跟着按钮所在的地方（边栏、收起后的角色栏、抽屉），由外层的 --jx-nav-ground 给出。
+ */
+.dot {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--jx-nav-ground, var(--jx-sidebar));
+  border-radius: 50%;
+  background-color: var(--jx-gold);
+}

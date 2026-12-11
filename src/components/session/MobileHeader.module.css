@@ -1,0 +1,55 @@
+/* 窄窗口的顶栏：菜单、头像与名字、这段对话的操作、开启新对话 */
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 56px;
+  /* macOS 的红绿灯在左上角，Windows 的窗口按钮在右上角：两边各自让开 */
+  padding: 0 calc(6px + var(--titlebar-right)) 0 calc(6px + var(--titlebar-left));
+}
+
+.tinted {
+  background: linear-gradient(
+    to bottom,
+    var(--jx-tint-wash-2),
+    var(--jx-tint-wash) 45%,
+    transparent
+  );
+
+  :global(.has-wallpaper) & {
+    background: none;
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0 4px;
+  padding: 0 8px 0 6px;
+  border: none;
+  border-radius: var(--jx-radius);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--jx-text);
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+.titleText {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--jx-fs-15);
+  font-weight: 600;
+}

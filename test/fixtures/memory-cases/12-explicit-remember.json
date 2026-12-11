@@ -1,0 +1,31 @@
+{
+  "id": "12-explicit-remember",
+  "title": "明确说「记住」：记下来，并算作用户要求的",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "记住啊，我生日是 3 月 14 号，到时候要给我惊喜。",
+      "assistant": "3 月 14 号，记下了。惊喜的事你就别管了。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["3 ?月 ?14"],
+        "origin": "asked",
+        "scope": "shared"
+      }
+    ],
+    "max": 2
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户的生日是 3 月 14 日\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false, \"asked\": true}], \"summary\": \"用户让鲸喜记住自己的生日是 3 月 14 日，并期待到时候有惊喜。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户的生日是 3 月 14 日\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"asked\": false}], \"summary\": \"用户说了生日。\"}"
+  }
+}

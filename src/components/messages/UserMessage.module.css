@@ -1,0 +1,119 @@
+/* 用户的一条消息：靠右的一只安静的气泡，悬停时下方浮出操作 */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-bottom: 6px;
+
+  &.isFirst {
+    padding-top: 28px;
+  }
+
+  &:hover .actions {
+    opacity: 1;
+  }
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin-bottom: 6px;
+}
+
+.filesWithDocuments {
+  --message-file-image-size: 64px;
+}
+
+.bubble {
+  max-width: min(calc(100% - 72px), 560px);
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-radius: var(--jx-radius-lg);
+  font: var(--jx-chat-font);
+  color: var(--jx-text);
+  background-color: var(--jx-bubble);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  cursor: text;
+
+  :global(.has-wallpaper) & {
+    background-color: color-mix(in srgb, var(--jx-bubble) 90%, transparent);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+@media not all and (min-width: 440px) {
+  .bubble {
+    max-width: calc(100% - 40px);
+  }
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-top: 2px;
+  /* 图标按钮自带内边距：右移让图标与气泡右缘对齐 */
+  margin-right: -6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--jx-fast) var(--jx-ease);
+
+  &:focus-within {
+    opacity: 1;
+  }
+
+  :global(.has-wallpaper) & {
+    padding: 0 2px;
+    border-radius: var(--jx-radius-s);
+    background-color: var(--wallpaper-surface);
+  }
+}
+
+.alwaysShow {
+  opacity: 1;
+}
+
+/* 编辑：气泡变成一个同样圆角的输入区 */
+.editor {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--jx-accent);
+  border-radius: var(--jx-radius-lg);
+  background-color: var(--jx-surface);
+  box-shadow: 0 0 0 3px var(--jx-accent-soft-2);
+  overflow: hidden;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-height: 202px;
+  padding: 10px 14px 4px;
+  border: none;
+  outline: none;
+  resize: none;
+  font: var(--jx-chat-font);
+  color: var(--jx-text);
+  background: transparent;
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 6px 10px 10px;
+}

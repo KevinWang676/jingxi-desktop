@@ -1,0 +1,50 @@
+.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--message-file-image-size, 120px);
+  height: var(--message-file-image-size, 120px);
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--jx-radius);
+  border: 1px solid var(--jx-line);
+  background-color: var(--dsw-alias-markdown-placeholder);
+  font: inherit;
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+}
+
+.imageThumb {
+  position: relative;
+  container-type: inline-size;
+}
+
+button.image {
+  cursor: pointer;
+}
+
+.failedIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* 失败原因：底部 60px 渐变上的白字，超出两行省略 */
+/* 比缩略图最小尺寸还窄时放不下文案，只保留状态 */
+@container (max-width: 63px) {
+  .reason {
+    display: none;
+  }
+}

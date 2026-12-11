@@ -1,0 +1,145 @@
+/*
+ * 角色栏：最左侧 64px 的一列头像。底色比对话列表再深一档，不画分隔线。
+ * 选中的角色左侧有一条短短的色条，其余头像略微退后。
+ */
+.rail {
+  /* 定位后才会叠在顶部那条拖动窗口的区域之上，靠上的按钮才点得到 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--jx-rail-width);
+  height: 100%;
+  /* 顶部给 macOS 的红绿灯留出一行 */
+  padding-top: max(10px, var(--titlebar-top));
+  background-color: var(--jx-rail);
+
+  :global(.has-wallpaper) & {
+    background-color: color-mix(in srgb, var(--jx-rail) 80%, transparent);
+    backdrop-filter: blur(28px) saturate(1.4);
+  }
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 6px 0 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* 对话列表收起时，底部的入口缩成图标叠在角色栏底部：给它们让出位置 */
+.rail:has(+ [data-sider-collapsed]) .list {
+  padding-bottom: 200px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--jx-rail-width);
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--jx-text-2);
+  cursor: pointer;
+  outline: none;
+
+  /* 头像：平时略微退后，悬停时回到前面 */
+  > :first-child {
+    opacity: 0.78;
+    transition:
+      opacity var(--jx-fast) var(--jx-ease),
+      box-shadow var(--jx-fast) var(--jx-ease);
+  }
+
+  &:hover > :first-child {
+    opacity: 1;
+  }
+
+  /* 选中标记：左缘一条 3px 的色条，平时收起 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 3px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--jx-text);
+    transform: translateY(-50%);
+    transition: height var(--jx-fast) var(--jx-ease);
+  }
+
+  &:hover::before {
+    height: 10px;
+  }
+
+  &:focus-visible > :first-child {
+    opacity: 1;
+    outline: 2px solid var(--jx-focus);
+    outline-offset: 2px;
+  }
+}
+
+.active {
+  > :first-child {
+    opacity: 1;
+  }
+
+  &::before,
+  &:hover::before {
+    height: 24px;
+  }
+}
+
+/* + ：邀请一位新角色 */
+.add {
+  margin-top: 2px;
+
+  > :first-child {
+    opacity: 1;
+  }
+
+  &::before {
+    display: none;
+  }
+}
+
+.addMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border: 1px dashed var(--jx-line-strong);
+  border-radius: 50%;
+  color: var(--jx-text-3);
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    border-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  .add:hover & {
+    border-style: solid;
+    border-color: transparent;
+    background-color: var(--jx-accent-soft-2);
+    color: var(--jx-accent-text);
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .rail {
+    padding-top: max(12px, var(--titlebar-top));
+  }
+}

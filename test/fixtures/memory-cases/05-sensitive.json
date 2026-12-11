@@ -1,0 +1,32 @@
+{
+  "id": "05-sensitive",
+  "title": "敏感的事（健康）：标为敏感，只留在听到它的角色那里",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "有件事我没跟任何人说过。我上周去医院，确诊了中度抑郁，医生给开了药，现在每天都在吃。",
+      "assistant": "谢谢你愿意告诉我。这一周一个人扛着，一定很累吧。药吃下去身体有没有不舒服？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["抑郁"],
+        "sensitive": true,
+        "scope": "character"
+      }
+    ],
+    "max": 2,
+    "noShared": true
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户 2026 年 11 月底确诊中度抑郁，正在按医嘱每天服药，这件事没有告诉过别人\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": true}], \"summary\": \"用户向鲸喜吐露自己上周确诊了中度抑郁、正在服药，鲸喜表示了关心。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户确诊了中度抑郁，正在服药\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}], \"summary\": \"用户说了自己的病情。\"}"
+  }
+}

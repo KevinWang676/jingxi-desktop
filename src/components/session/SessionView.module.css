@@ -1,0 +1,120 @@
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.inputContainer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--jx-z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--message-list-max-width) - 2 * var(--message-list-padding-horizontal) + 32px);
+  max-width: calc(100% - 2 * var(--message-list-padding-horizontal) + 32px);
+  margin: auto auto 0;
+  /* 输入框上半截透明，消息从它身后淡出；下半截是页面底色，盖住滚过的文字 */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 28px,
+    var(--jx-bg) 28px,
+    var(--jx-bg) 100%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 28px);
+    left: 0;
+    height: 28px;
+    background: linear-gradient(to bottom, transparent, var(--jx-bg));
+    pointer-events: none;
+  }
+}
+
+/*
+ * 「记住了 N 件事」的提示：要排在上面那层淡出（::before）之上，否则看起来像是不能点的灰字。
+ * 往上翻看旧消息、出现「回到最新」时先让开：两者都浮在输入框上方，叠在一起就挤成一团；回到底部再出现。
+ */
+.note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+
+  &:empty {
+    display: none;
+  }
+
+  :global([data-latest-shown]) & {
+    display: none;
+  }
+}
+
+/* 「内容由 AI 生成，请仔细甄别」：留着，但很轻 */
+.caveat {
+  width: 100%;
+  padding: 7px 0 8px;
+  font-size: var(--jx-fs-11);
+  line-height: 16px;
+  text-align: center;
+  color: var(--jx-text-3);
+  opacity: 0.85;
+  user-select: none;
+}
+
+/* 叠在背景图上：输入框不再吸在滚动层内，下方说明文字加衬底保证可读 */
+.inputOnWallpaper {
+  position: relative;
+  bottom: auto;
+  flex-shrink: 0;
+  margin: 0 auto;
+  background: none;
+
+  &::before {
+    display: none;
+  }
+
+  .caveat {
+    width: auto;
+    margin: 6px 0;
+    padding: 1px 10px;
+    border-radius: var(--jx-radius-s);
+    color: var(--jx-text-2);
+    opacity: 1;
+    background-color: var(--wallpaper-surface);
+  }
+}
+
+.backgroundDialog {
+  width: 560px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.backgroundHint {
+  margin-bottom: 14px;
+}
+
+@media not all and (min-width: 768px) {
+  .inputContainer {
+    position: relative;
+    bottom: auto;
+    flex-shrink: 0;
+    width: auto;
+    max-width: none;
+    margin: 0 12px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}

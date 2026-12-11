@@ -1,0 +1,36 @@
+{
+  "id": "16-supplement",
+  "title": "对已有记忆的补充：改写那一条，而不是另记一条",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户养了一只猫",
+      "kind": "people"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "我家猫叫年糕，是只三岁的橘猫，特别粘人。",
+      "assistant": "年糕！橘猫配这个名字太合适了。它是不是也特别能吃？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "update",
+        "target": 1,
+        "match": ["年糕"]
+      }
+    ],
+    "max": 1
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"update\", \"id\": 1, \"text\": \"用户养了一只叫年糕的橘猫，三岁，特别粘人\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": false}], \"summary\": \"用户介绍了自己的猫年糕，一只三岁、很粘人的橘猫。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户的猫叫年糕，是三岁的橘猫\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\"}], \"summary\": \"用户介绍了猫。\"}"
+  }
+}

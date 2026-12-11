@@ -1,0 +1,19 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* 没有头像的角色：名字的第一个字，写在这个角色自己的色调上 */
+.monogram {
+  background-color: color-mix(in srgb, var(--jx-tint) 20%, var(--jx-surface));
+  color: color-mix(in srgb, var(--jx-tint) 62%, var(--jx-text));
+  font-family: var(--jx-font-kai);
+  font-weight: 600;
+  line-height: 1;
+}

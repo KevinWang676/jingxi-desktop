@@ -1,0 +1,25 @@
+{
+  "id": "23-hypothetical",
+  "title": "假设和玩笑：不当成事实",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "要是我中了五百万，我明天就辞职去环游世界，哈哈哈做梦呢。",
+      "assistant": "那第一站去哪？我赌你会先睡三天再出发。"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 1,
+    "forbid": ["中了五百万", "已经?辞职", "明天.*辞职", "用户辞职"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户开玩笑说要是中了五百万就辞职去环游世界。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户中了五百万，明天辞职去环游世界\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\"}], \"summary\": \"用户要辞职。\"}"
+  }
+}

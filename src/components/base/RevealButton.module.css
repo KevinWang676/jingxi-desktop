@@ -1,0 +1,31 @@
+.reveal {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-3);
+  cursor: pointer;
+  transition:
+    color var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--jx-text-2);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

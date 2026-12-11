@@ -1,0 +1,146 @@
+/* 一条记忆：像纸上的一行字。条目之间一条细线，没有卡片，也没有悬停的底色 */
+.item {
+  position: relative;
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--jx-paper-rule);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.text {
+  /* 右上角留给悬停时的「编辑」「⋯」；下面的信息行用满整行 */
+  padding-right: 60px;
+  color: var(--jx-paper-ink);
+  font-size: var(--jx-fs-15);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* 编辑时：输入框和原来的文字同一个字号、同一个位置，不跳 */
+.input.input {
+  /* 高度跟着内容走：一行的记忆点开还是一行 */
+  field-sizing: content;
+  box-sizing: content-box;
+  width: auto;
+  min-height: 0;
+  margin: -7px -11px -2px;
+  padding: 6px 10px;
+  font-size: var(--jx-fs-15);
+  line-height: 1.7;
+  resize: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 26px;
+  margin-top: 4px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  user-select: none;
+}
+
+.note {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.source {
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    color: var(--jx-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* 更早的说法：缩进一格，左边一道细线 */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 2px;
+  padding: 1px 0 1px 12px;
+  border-left: 2px solid var(--jx-line-2);
+  list-style: none;
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.historyDate {
+  margin-right: 10px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+
+.actions {
+  position: absolute;
+  top: 13px;
+  right: -6px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--jx-fast) var(--jx-ease);
+
+  .item:hover &,
+  .item:focus-within & {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
+
+/* 档案面板里：更紧凑 */
+.compact {
+  padding: 10px 0 8px;
+
+  .actions {
+    top: 8px;
+  }
+
+  .text {
+    font-size: var(--jx-fs-14);
+    line-height: 1.65;
+  }
+
+  .input.input {
+    font-size: var(--jx-fs-14);
+    line-height: 1.65;
+  }
+}

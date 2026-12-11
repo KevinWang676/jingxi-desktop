@@ -1,0 +1,45 @@
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jx-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: copy;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--jx-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  animation: mask-enter var(--jx-fast) var(--jx-ease);
+}
+
+@keyframes mask-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: -3%;
+  padding: 0 40px;
+  color: var(--jx-text);
+  text-align: center;
+}
+
+.title {
+  margin-top: 16px;
+  font-size: var(--jx-fs-20);
+  line-height: 28px;
+}
+
+.desc {
+  margin-top: 6px;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  color: var(--jx-text-2);
+}

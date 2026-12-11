@@ -1,0 +1,618 @@
+/*
+ * 「新角色」页面：输入名字 → 选是哪一位 → 看着资料一页页读完、档案一段段写出来 → 像读一份卷宗那样确认。
+ * 页面是海（页面底色），写出来的档案是纸（--jx-paper）。
+ */
+
+.container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--jx-text);
+  background: var(--jx-bg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 calc(16px + var(--titlebar-right)) 0 28px;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.headingKind {
+  font-weight: 400;
+  font-size: var(--jx-fs-13);
+  color: var(--jx-text-3);
+}
+
+/* 边栏收起时，左上角浮着展开与新对话按钮：标题让出位置（与对话页的标题对齐） */
+.withCollapsedSider {
+  margin-left: calc(var(--jx-collapsed-left) + var(--jx-collapsed-width) - 4px);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--scroll-color) transparent;
+  /* 等待的那一页按这一栏的宽度决定并排还是上下排 */
+  container-type: inline-size;
+}
+
+/* 输入、选择与提示的每一页：窄一些的一栏，靠上居中 */
+.step {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 9vh 32px 48px;
+  animation: page-enter var(--jx-slow) var(--jx-ease-out);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--jx-fs-24);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.description {
+  margin-top: 10px;
+  font-size: var(--jx-fs-14);
+  line-height: 1.7;
+  color: var(--jx-text-2);
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+
+  > input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > button {
+    height: 46px;
+    padding: 0 20px;
+  }
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* 这一页只有一两个输入框：比表单里的大一号（多带一层选择器，压过全局的 jx-input） */
+.step .input {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--jx-radius);
+  font-size: var(--jx-fs-15);
+}
+
+.step .textarea {
+  padding: 10px 14px;
+  border-radius: var(--jx-radius);
+  font-size: var(--jx-fs-15);
+  line-height: 1.7;
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.container .link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+/* ---------- 正在查资料、写档案 ---------- */
+
+.working {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 5vh 32px 48px;
+  animation: page-enter var(--jx-slow) var(--jx-ease-out);
+}
+
+.workingBody {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.workingSteps {
+  min-width: 0;
+
+  .actions {
+    margin-top: 20px;
+  }
+}
+
+/*
+ * 窄的时候进度在上、纸在下：进度只留最近的几步（倒着排，新的一步总在底部露出来，旧的从上面淡出去），
+ * 这样那页纸不会被越来越长的进度挤到屏幕外面。
+ */
+.workingStepsList {
+  display: flex;
+  flex-direction: column-reverse;
+  max-height: 124px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 40px);
+}
+
+/* 宽一些的时候：左边是一步步的进度，右边是正在写出来的那页纸 */
+@container (min-width: 820px) {
+  .workingStepsList {
+    display: block;
+    max-height: none;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .workingBody {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .workingSteps {
+    position: sticky;
+    top: 0;
+    flex: 0 0 300px;
+  }
+
+  .sheet {
+    flex: 1;
+  }
+}
+
+/* 一页纸：等待时档案在这上面一段段出现 */
+.sheet {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 22px 26px 26px;
+  border-radius: var(--jx-radius-lg);
+  background-color: var(--jx-paper);
+  box-shadow: var(--jx-shadow-sheet);
+  color: var(--jx-paper-ink);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.sheetIdentity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sheetName {
+  font-size: var(--jx-fs-18);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.sheetTagline {
+  font-size: var(--jx-fs-13);
+  line-height: 1.6;
+  color: var(--jx-text-2);
+  animation: section-enter var(--jx-slow) var(--jx-ease);
+}
+
+.previewSection {
+  padding: 14px 0;
+  box-shadow: inset 0 1px 0 0 var(--jx-paper-rule);
+  animation: section-enter var(--jx-slow) var(--jx-ease);
+}
+
+.previewLabel {
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.previewText {
+  margin-top: 4px;
+  font-size: var(--jx-fs-14);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 角色自己的话用楷体 */
+.previewKai {
+  font-family: var(--jx-font-kai);
+  font-size: calc(var(--jx-fs-14) * var(--jx-kai-scale));
+}
+
+/* 还没写到的下一段：先留出形状 */
+.pending {
+  .previewLabel {
+    color: var(--jx-text-3);
+    font-weight: 400;
+  }
+}
+
+.pendingLines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.sheetWaiting {
+  padding: 14px 0 0;
+  box-shadow: inset 0 1px 0 0 var(--jx-paper-rule);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+}
+
+/* ---------- 同名的角色 ---------- */
+
+.candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-surface);
+  box-shadow: inset 0 0 0 1px var(--jx-line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    box-shadow:
+      inset 0 0 0 1px var(--jx-accent-line),
+      var(--jx-shadow-soft);
+  }
+}
+
+.candidateName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: var(--jx-fs-15);
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.candidateWork {
+  font-size: var(--jx-fs-13);
+  font-weight: 400;
+  color: var(--jx-text-2);
+}
+
+.candidateSummary {
+  font-size: var(--jx-fs-13);
+  line-height: 1.6;
+  color: var(--jx-text-3);
+}
+
+/* ---------- 确认档案：一份卷宗 ---------- */
+
+.review {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 20px 32px;
+  animation: page-enter var(--jx-slow) var(--jx-ease-out);
+}
+
+.reviewSheet {
+  padding: 28px 36px 20px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatarButton {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--jx-paper),
+    0 0 0 3px var(--jx-line-strong);
+  transition: box-shadow var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    box-shadow:
+      0 0 0 2px var(--jx-paper),
+      0 0 0 4px var(--jx-accent-line);
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+.avatarImage {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.identityText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.identityText .name {
+  margin-top: 0;
+  font-size: var(--jx-fs-24);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.identityText .tagline {
+  margin-top: 0;
+  font-size: var(--jx-fs-14);
+  line-height: 1.6;
+  color: var(--jx-text-2);
+}
+
+/* 名字下面的一行：换头像，或者回到名字的第一个字 */
+.avatarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+}
+
+.container .avatarActions .link {
+  margin-top: 0;
+}
+
+/* 这份档案是怎么来的：查了几次、读了几页 */
+.stats {
+  margin-top: 16px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-gold-soft);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-2);
+
+  strong {
+    margin-right: 6px;
+    font-weight: 600;
+    color: var(--jx-text);
+  }
+}
+
+.container .notice .link {
+  display: block;
+  margin-top: 6px;
+}
+
+.plainNotice {
+  background-color: var(--jx-paper-2);
+}
+
+.instructions,
+.creatorNotes {
+  max-height: 160px;
+  margin: 8px 0 0;
+  overflow-y: auto;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--jx-text-2);
+  user-select: text;
+  scrollbar-color: var(--scroll-color) transparent;
+}
+
+.choice {
+  margin-top: 10px;
+  padding-top: 22px;
+  box-shadow: inset 0 1px 0 0 var(--jx-paper-rule);
+}
+
+.choiceTitle {
+  margin: 0;
+  font-size: var(--jx-fs-15);
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.modes {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 4px;
+
+  > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.choiceHint {
+  margin-top: 6px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+}
+
+.choiceRow .choiceHint {
+  margin-top: 0;
+}
+
+.footer {
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 0 var(--jx-line);
+  background: var(--jx-bg);
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+
+.footerHint {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media not all and (min-width: 768px) {
+  /* 窄窗口：上面已经有一条带抽屉按钮的顶栏（红绿灯、窗口按钮由它让位），这一条只放标题和关闭 */
+  .header {
+    height: 44px;
+    padding: 0 12px 0 16px;
+  }
+
+  .step {
+    padding: 24px 16px 32px;
+  }
+
+  .working {
+    padding: 20px 16px 32px;
+  }
+
+  .sheet {
+    padding: 18px 18px 20px;
+  }
+
+  .review {
+    padding: 4px 10px 24px;
+  }
+
+  .reviewSheet {
+    padding: 20px 18px 16px;
+  }
+
+  .form,
+  .modes {
+    flex-direction: column;
+  }
+
+  .footerInner {
+    justify-content: flex-end;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .footerHint {
+    display: none;
+  }
+}

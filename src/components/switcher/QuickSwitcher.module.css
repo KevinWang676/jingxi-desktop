@@ -1,0 +1,257 @@
+/* 快速切换：一块浮起的面板，上面是一行安静的大输入框，下面是结果 */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jx-z-popover);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  /* 面板落在窗口上方约 18% 处；矮窗口里少留一点 */
+  padding: min(18vh, 148px) 12px 12px;
+  background-color: color-mix(in srgb, var(--jx-overlay) 55%, transparent);
+  -webkit-app-region: no-drag;
+  animation: overlay-enter var(--jx-fast) var(--jx-ease);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(468px, 100%);
+  overflow: hidden;
+  border-radius: var(--jx-radius-lg);
+  background-color: var(--jx-raised);
+  box-shadow: var(--jx-shadow);
+  color: var(--jx-text);
+  animation: panel-enter var(--jx-fast) var(--jx-ease-out);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  height: 54px;
+  padding: 0 18px;
+}
+
+.searchIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--jx-text-3);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--jx-text);
+  font: inherit;
+  font-size: var(--jx-fs-16);
+  line-height: 24px;
+  outline: none;
+
+  /* 输入框就是整块面板的焦点所在，不再另画焦点环 */
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--jx-text-3);
+  }
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 8px 8px;
+  border-top: 1px solid var(--jx-line);
+  scrollbar-color: var(--jx-scroll) transparent;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.groupLabel {
+  padding: 12px 10px 4px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  scroll-margin: 6px;
+
+  &[aria-selected='true'] {
+    background-color: var(--jx-selected);
+  }
+
+  &:active {
+    background-color: var(--jx-active);
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title,
+.snippet,
+.meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: var(--jx-fs-14);
+  line-height: 20px;
+}
+
+.snippet {
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-14);
+  line-height: 20px;
+}
+
+/* 命中的词：墨色加粗，垫一层很淡的鲸蓝 */
+.row mark {
+  padding: 1px 0;
+  border-radius: 3px;
+  background-color: var(--jx-accent-soft-2);
+  color: var(--jx-text);
+  font-weight: 600;
+}
+
+.meta mark {
+  color: inherit;
+  font-weight: 500;
+}
+
+.meta {
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.time {
+  flex-shrink: 0;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 28px 20px 30px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.emptyTitle {
+  margin-bottom: 4px;
+  color: var(--jx-text);
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  /* 很长的输入不把面板撑宽 */
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 18px;
+  border-top: 1px solid var(--jx-line);
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.searching {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: searching-breathe 1.6s var(--jx-ease) infinite alternate;
+}
+
+/* 窄窗口：面板贴近顶部，占满宽度（两侧各留 12px）；右侧的时间收起，把宽度让给文字 */
+@media (max-width: 519px) {
+  .overlay {
+    padding-top: calc(var(--titlebar-height, 0px) + 16px);
+  }
+
+  .inputRow {
+    padding: 0 14px;
+  }
+
+  .footer {
+    padding: 0 14px;
+  }
+
+  .time {
+    display: none;
+  }
+}
+
+@keyframes overlay-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes searching-breathe {
+  to {
+    opacity: 0.5;
+  }
+}

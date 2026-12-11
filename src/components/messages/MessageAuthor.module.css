@@ -1,0 +1,19 @@
+/* 角色消息上方的头像与名字：小小的一行，下面就是正文 */
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  user-select: none;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jx-text-2);
+}

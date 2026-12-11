@@ -1,0 +1,117 @@
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.hint {
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+.addRow {
+  display: flex;
+  gap: 8px;
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
+.addRow .input {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: var(--jx-fs-13);
+}
+
+/* 记忆条目自己画分隔线、没有左右内边距，和上面的提示文字对齐 */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 「最近聊过」的每一项是带内边距的按钮：向外让出内边距，文字仍和上面对齐 */
+.recent .list {
+  gap: 2px;
+  margin: 0 -10px;
+}
+
+/* 还没有记忆：一句安静的话，不画虚线框 */
+.empty {
+  padding: 22px 16px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-paper-2);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  text-align: center;
+  color: var(--jx-text-3);
+  text-wrap: balance;
+}
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 16px;
+  box-shadow: inset 0 1px 0 0 var(--jx-paper-rule);
+}
+
+.title {
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--jx-paper-ink);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.chatWhen {
+  overflow: hidden;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jx-text-3);
+}
+
+.chatText {
+  font-size: var(--jx-fs-13);
+  line-height: 1.65;
+  color: var(--jx-text-2);
+  overflow-wrap: anywhere;
+}
+
+.tab .link {
+  align-self: flex-start;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}

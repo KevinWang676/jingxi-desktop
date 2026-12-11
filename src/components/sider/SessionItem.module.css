@@ -1,0 +1,104 @@
+/* 一行一段对话：整行可点，悬停或键盘聚焦时右侧出现菜单 */
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  border-radius: var(--jx-radius-s);
+  color: var(--jx-text-2);
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &.active {
+    background-color: var(--jx-selected);
+    color: var(--jx-text);
+  }
+
+  @media (hover: hover) {
+    &:not(.active):hover {
+      background-color: var(--jx-hover);
+      color: var(--jx-text);
+    }
+  }
+
+  &:hover,
+  &:focus-within,
+  &.active {
+    .action {
+      opacity: 1;
+    }
+  }
+}
+
+.open {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  text-align: left;
+  cursor: pointer;
+}
+
+.active .open {
+  font-weight: 500;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 20px;
+}
+
+/* 无痕聊天的小记号 */
+.incognito {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--jx-text-3);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* 一直占着位置，只是平时看不见：键盘能走到，悬停时标题不会跳 */
+.action {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 4px;
+  opacity: 0;
+  transition: opacity var(--jx-fast) var(--jx-ease);
+}
+
+.renameInput {
+  height: 36px;
+  padding: 0 9px;
+  border-radius: var(--jx-radius-s);
+}
+
+@media (hover: none) {
+  .action {
+    opacity: 1;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .item,
+  .renameInput {
+    height: 40px;
+  }
+}

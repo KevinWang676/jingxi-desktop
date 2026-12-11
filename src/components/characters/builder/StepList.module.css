@@ -1,0 +1,105 @@
+/* 进度：一条时间线。做完的留下一个小勾和用时，正在做的那一步有个慢慢呼吸的点 */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-2);
+  animation: step-enter var(--jx-slow) var(--jx-ease);
+
+  &[data-state='active'] {
+    color: var(--jx-text);
+  }
+
+  &[data-state='failed'] {
+    color: var(--jx-text-3);
+  }
+
+  /* 连到下一步的细线 */
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: -4px;
+    left: 7.5px;
+    width: 1px;
+    background-color: var(--jx-line-2);
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 20px;
+  color: var(--jx-text-3);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  [data-state='done'] > & {
+    color: var(--jx-accent-text);
+  }
+}
+
+/* 正在做的这一步：一个呼吸的圆点，不转圈 */
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--jx-accent);
+  box-shadow: 0 0 0 3px var(--jx-accent-soft-2);
+  animation: step-breathe 1.6s var(--jx-ease) infinite alternate;
+}
+
+@keyframes step-breathe {
+  from {
+    opacity: 1;
+    box-shadow: 0 0 0 3px var(--jx-accent-soft-2);
+  }
+  to {
+    opacity: 0.55;
+    box-shadow: 0 0 0 5px var(--jx-accent-soft);
+  }
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.failed {
+  margin-left: 8px;
+  font-size: var(--jx-fs-12);
+}
+
+.time {
+  flex-shrink: 0;
+  font-size: var(--jx-fs-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--jx-text-3);
+}

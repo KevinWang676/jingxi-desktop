@@ -1,0 +1,21 @@
+/* 「使用这把密钥？」：把密钥的头尾给用户看一眼，等宽字，可以选中 */
+.key {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--jx-surface-2);
+  color: var(--jx-text);
+  font-family: var(--jx-font-mono);
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.error {
+  margin-top: 10px;
+  color: var(--jx-danger);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}

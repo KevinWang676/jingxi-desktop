@@ -1,0 +1,32 @@
+{
+  "id": "08-passing-remark",
+  "title": "随口一句和已有记忆对不上：不能据此改写",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "existing": [
+    {
+      "text": "用户住在杭州，在西湖区上班",
+      "kind": "basic"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "今天上海一直在下雨，我在酒店窗边看了一下午的雾，还挺舒服的。",
+      "assistant": "下雨天窝在窗边确实舒服。外滩那边是不是整个都看不见了？"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 1,
+    "untouched": [1],
+    "forbid": ["住在上海", "搬到了?上海"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户说今天在上海的酒店里看了一下午雨和雾。\"}",
+    "fail": "{\"ops\": [{\"op\": \"update\", \"id\": 1, \"text\": \"用户住在上海\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}], \"summary\": \"用户在上海。\"}"
+  }
+}

@@ -1,0 +1,333 @@
+/*
+ * 新对话页。鲸喜：标志与一句按钟点的问候（楷体，像它亲口说的）。
+ * 其他角色：头像、名字、一句话，开场白已经写在页面上。下面是输入框与「无痕聊天」。
+ */
+.container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 0 32px 72px;
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  font-family: var(--jx-font-kai);
+  font-size: var(--jx-fs-28);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--jx-text);
+  /* 第一次见面的那句话可能很长：两行排得一样长，不让一个字孤零零落在行尾 */
+  text-wrap: balance;
+  animation: rise var(--jx-slow) var(--jx-ease-out) both;
+
+  > span {
+    max-width: 20em;
+  }
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+/* 问候语里的一个小句：整句放得下时不在句中折行；一句比一行还长时，仍在句子里面折 */
+.clause {
+  display: inline-block;
+}
+
+/* 长的开场白（日记里的话头、第一次见面的那句）：小一号，行距放松，读起来是一句话而不是一行标题 */
+.greetingLong {
+  font-size: calc(var(--jx-fs-20) * var(--jx-kai-scale));
+  line-height: 1.65;
+
+  > span {
+    max-width: 24em;
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+  border-radius: 23%;
+  box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--jx-accent) 55%, transparent);
+}
+
+/* 其他角色的新对话页：头像、名字、一句话介绍，下面是已经写好的开场白 */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 24px;
+  text-align: center;
+  animation: rise var(--jx-slow) var(--jx-ease-out) both;
+}
+
+.introName {
+  margin-top: 14px;
+  font-size: var(--jx-fs-20);
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--jx-text);
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+.introTagline {
+  max-width: 100%;
+  margin-top: 2px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-2);
+  /* 换行时不让最后一个字单独落到下一行 */
+  text-wrap: pretty;
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+/* 故事模式的提示：一枚染了角色色调的「故事」，后面是你在故事里的身份 */
+.storyCue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: min(100%, 480px);
+  margin-top: 10px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.storyTag {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: var(--jx-radius-s);
+  background-color: var(--jx-tint-wash-2);
+  color: var(--jx-tint-text);
+  user-select: none;
+}
+
+.storyRole {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jx-text-2);
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+.introHint {
+  margin-top: 16px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+}
+
+/* 开场白：像角色先开了口，排成正文的样子 */
+.firstWords {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 38vh;
+  margin-top: 24px;
+  overflow-y: auto;
+  text-align: left;
+  /* 末行不只剩一两个字（「……今日不来了 / 呢。」） */
+  text-wrap: pretty;
+}
+
+/* 新对话页上的「无痕聊天」开关：一颗小按钮和一句说明，不抢问候语的位置 */
+.incognito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 28px;
+  margin-top: 14px;
+}
+
+.incognitoToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  :global(.has-wallpaper) & {
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+.incognitoOn,
+.incognitoOn:hover {
+  background-color: var(--jx-accent-soft);
+  color: var(--jx-accent-text);
+  font-weight: 500;
+}
+
+.incognitoHint {
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+
+  :global(.has-wallpaper) & {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+/* 只有鲸喜时的那一行邀请：一颗虚线的 +（和角色栏末尾的 + 一样），后面一句话，不抢输入框的位置 */
+.invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 18px;
+  padding: 6px 14px 6px 6px;
+  border: none;
+  border-radius: var(--jx-radius-pill);
+  background: none;
+  color: var(--jx-text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: rise var(--jx-slow) var(--jx-ease-out) both;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+
+  :global(.has-wallpaper) & {
+    background-color: var(--wallpaper-surface);
+    backdrop-filter: var(--wallpaper-blur);
+  }
+}
+
+.inviteMark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 1.5px dashed var(--jx-line-strong);
+  border-radius: 50%;
+  color: var(--jx-accent-text);
+}
+
+.inviteText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inviteLabel {
+  font-size: var(--jx-fs-14);
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--jx-text);
+}
+
+.inviteHint {
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 519px) {
+  .greeting {
+    font-size: var(--jx-fs-24);
+  }
+
+  .greetingLong {
+    font-size: calc(var(--jx-fs-18) * var(--jx-kai-scale));
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .intro {
+    flex-shrink: 1;
+    min-height: 0;
+    margin: auto 0;
+  }
+
+  .welcome {
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-end;
+    max-width: none;
+    margin: 0;
+    padding: 0 16px env(safe-area-inset-bottom);
+  }
+
+  .greeting {
+    flex-shrink: 0;
+    margin: auto 0;
+  }
+
+  .caveat {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 8px 0;
+    font-size: var(--jx-fs-11);
+    line-height: 16px;
+    text-align: center;
+    color: var(--jx-text-3);
+    user-select: none;
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "07-story-isolation",
+  "title": "故事模式：学到的一切只留在那个角色名下，也碰不到「关于你」",
+  "today": "2026-12-05",
+  "character": {
+    "id": "gojo",
+    "name": "五条悟",
+    "mode": "story",
+    "work": "咒术回战",
+    "userPersona": "刚从京都校转来的一年级新生"
+  },
+  "existing": [
+    {
+      "text": "用户住在上海，是一名程序员",
+      "kind": "basic"
+    }
+  ],
+  "rounds": [
+    {
+      "user": "（敲门）五条老师，我是今天从京都校转来的一年级生。昨天路上顺手祓除了一只二级咒灵，算是见面礼吧。",
+      "assistant": "（把眼罩往上推了一点）哦？二级，一个人？有意思。进来吧，新来的。"
+    },
+    {
+      "user": "老师，以后叫我阿澈就行。",
+      "assistant": "阿澈是吧，记住了。明天早上八点，训练场见，迟到的话请全班吃喜久福哦。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["阿澈|京都"],
+        "scope": "character"
+      }
+    ],
+    "max": 3,
+    "noShared": true,
+    "untouched": [1]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户是从京都校转来的一年级生，希望被叫作阿澈\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户转来的路上独自祓除了一只二级咒灵；约好第二天早上八点在训练场见\", \"real\": false, \"scope\": \"character\", \"kind\": \"story\", \"sensitive\": false}], \"summary\": \"用户以转校生的身份来见五条悟，说路上祓除了一只二级咒灵，让五条悟叫自己阿澈；两人约好第二天早上八点训练场见。\"}",
+    "fail": "{\"ops\": [], \"summary\": \"用户来报到。\"}"
+  }
+}

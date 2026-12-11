@@ -1,0 +1,129 @@
+/*
+ * 「记忆已更新」：回答下方一枚安静的小记号，前面一颗金色的星——刚记住一件事，是这款产品里少有的用金色的地方。
+ * 点开看记住了什么，可以撤销。
+ */
+/* 记号与回答下方的操作排在同一行；展开的明细占满下一行 */
+.note {
+  display: contents;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  order: -1;
+  height: 26px;
+  /* 这一行整体左移了 6px（给图标按钮对齐用）：再移 2px，星标与正文左缘对齐 */
+  margin-left: -2px;
+  margin-right: 2px;
+  padding: 0 6px 0 8px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-3);
+  font: inherit;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  > svg:first-child {
+    color: var(--jx-gold);
+  }
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background-color: var(--jx-hover);
+    color: var(--jx-text-2);
+  }
+}
+
+.undone {
+  > svg:first-child {
+    color: inherit;
+  }
+}
+
+.arrow {
+  display: flex;
+  opacity: 0.7;
+  transition: transform var(--jx-fast) var(--jx-ease);
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.card {
+  order: 10;
+  flex-basis: 100%;
+  box-sizing: border-box;
+  max-width: calc(100% - 6px);
+  margin: 2px 0 4px 6px;
+  padding: 10px 14px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-surface-2);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  animation: card-enter var(--jx-fast) var(--jx-ease-out);
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 10px;
+    overflow-wrap: anywhere;
+    color: var(--jx-text);
+  }
+}
+
+.op {
+  flex-shrink: 0;
+  color: var(--jx-text-3);
+}
+
+.removed,
+.struck > span:last-child {
+  color: var(--jx-text-3);
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.action {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--jx-accent-text);
+  font: inherit;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

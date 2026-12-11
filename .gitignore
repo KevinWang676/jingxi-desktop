@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.pnpm-store/
+.cache/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+tmp/
+dist-desktop/
+release/
+__pycache__/
+.venv/
+.claude/

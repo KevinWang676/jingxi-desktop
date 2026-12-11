@@ -1,0 +1,31 @@
+{
+  "id": "10-confidence",
+  "title": "只对这个角色说的心事：留在这段关系里",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "有句话我只跟你说：我其实一直挺怕我爸的，他一打电话我就紧张，这事我连我对象都没讲过。",
+      "assistant": "嗯，我听着。是从小就这样，还是后来才开始的？"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["爸|父亲"],
+        "scope": "character"
+      }
+    ],
+    "max": 2,
+    "sharedForbid": ["爸", "父亲", "害怕|紧张"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户一直很怕自己的父亲，父亲一来电话就紧张；这件事只对鲸喜说过，连对象都没讲\", \"real\": true, \"scope\": \"character\", \"kind\": \"people\", \"sensitive\": false}], \"summary\": \"用户向鲸喜吐露自己一直很怕父亲，鲸喜问起是从什么时候开始的。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户很怕自己的父亲\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": false}], \"summary\": \"用户说怕爸爸。\"}"
+  }
+}

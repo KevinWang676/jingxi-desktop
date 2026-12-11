@@ -1,0 +1,142 @@
+/*
+ * 按钮：primary（一屏里最多一个）、outlined（次要）、quiet（不抢眼的文字按钮）、danger / dangerOutlined（破坏性操作）。
+ * 圆角 10px，不用胶囊形。
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 72px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    border-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease),
+    opacity var(--jx-fast) var(--jx-ease);
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.l {
+  height: var(--ds-control-height-l);
+  gap: 6px;
+}
+
+.m {
+  height: var(--ds-control-height-m);
+  gap: 6px;
+  padding: 0 14px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.s {
+  height: var(--ds-control-height-s);
+  min-width: 56px;
+  gap: 4px;
+  padding: 0 12px;
+  border-radius: var(--jx-radius-s);
+  font-size: var(--jx-fs-13);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.block {
+  width: 100%;
+}
+
+.primary {
+  color: var(--jx-on-accent);
+  background-color: var(--jx-accent);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-accent-strong);
+  }
+
+  /* 还不能按的主按钮退成一块安静的底色，不留一片发灰的蓝 */
+  &:disabled {
+    background-color: var(--jx-surface-3);
+    color: var(--jx-text-4);
+    opacity: 1;
+  }
+}
+
+.outlined {
+  color: var(--jx-text);
+  background-color: transparent;
+  border-color: var(--jx-line-strong);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--jx-active);
+  }
+}
+
+.quiet {
+  min-width: 0;
+  color: var(--jx-text-2);
+  background-color: transparent;
+  font-weight: 400;
+
+  &:hover:not(:disabled) {
+    color: var(--jx-text);
+    background-color: var(--jx-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--jx-active);
+  }
+}
+
+.danger {
+  color: #fff;
+  background-color: var(--jx-danger-fill);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-danger-fill-hover);
+  }
+
+  &:focus-visible {
+    outline-color: var(--jx-danger);
+  }
+}
+
+.dangerOutlined {
+  color: var(--jx-danger);
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--jx-danger) 45%, transparent);
+
+  &:hover:not(:disabled) {
+    background-color: var(--jx-danger-soft);
+  }
+
+  &:focus-visible {
+    outline-color: var(--jx-danger);
+  }
+}

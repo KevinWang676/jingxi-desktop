@@ -1,0 +1,349 @@
+/*
+ * 档案里「就地编辑」的字段。写在纸上的一页：标题、细线、正文；
+ * 文字平时就是文字，指上去才浮出一层很淡的底色，点进去才有输入框的样子。
+ */
+
+.field {
+  padding: 16px 0 14px;
+
+  & + & {
+    box-shadow: inset 0 1px 0 0 var(--jx-paper-rule);
+  }
+}
+
+.fieldHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.fieldLabel {
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--jx-paper-ink);
+  user-select: none;
+}
+
+.fieldHint {
+  margin-top: 2px;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  color: var(--jx-text-3);
+}
+
+/* 标题右边的记号：内容的来历，或「已修改 · 恢复原样」 */
+.marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  user-select: none;
+}
+
+.mark {
+  transition:
+    background-color var(--jx-slow) var(--jx-ease),
+    color var(--jx-slow) var(--jx-ease);
+}
+
+/* 平时像一段正文；悬停与聚焦时才显出输入框的样子 */
+.text {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + 12px);
+  margin: 4px -6px 0;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-paper-ink);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  line-height: 1.7;
+  /* 折行时不让最后一两个字单独落到下一行（「姑苏少 / 女」「浅 / 海」） */
+  text-wrap: pretty;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  user-select: text;
+  cursor: text;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    box-shadow var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    background-color: var(--jx-hover);
+  }
+
+  /* 输入框自己画焦点：一圈细描边加柔光，不再叠通用的焦点环 */
+  &:focus,
+  &:focus-visible {
+    background-color: var(--jx-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--jx-accent),
+      0 0 0 3px var(--jx-accent-soft-2);
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--jx-text-3);
+    opacity: 0.75;
+  }
+}
+
+/* 楷体：角色自己说的话（原作台词、示例里 TA 的那一句、口头禅） */
+.kai {
+  font-family: var(--jx-font-kai);
+  font-size: calc(var(--jx-fs-14) * var(--jx-kai-scale));
+}
+
+/* ---------- 一组条目 ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding-right: 22px;
+}
+
+.rowFields {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  min-width: 0;
+}
+
+.cell {
+  display: flex;
+  flex: 1 1 96px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cellWide {
+  flex-basis: 100%;
+}
+
+/* 空着的可选栏：不在编辑这一条时收起，免得每个人下面都挂一句「点此填写」 */
+.row:not(:focus-within) .cellQuiet {
+  display: none;
+}
+
+.cellLabel {
+  flex-shrink: 0;
+  font-size: var(--jx-fs-12);
+  line-height: 20px;
+  color: var(--jx-text-3);
+  user-select: none;
+}
+
+.cellInput {
+  margin-top: 0;
+}
+
+/* 删除这一条：指到这一行或键盘走到这一行时才出现 */
+.remove {
+  position: absolute;
+  top: 5px;
+  right: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--jx-radius-xs);
+  background: none;
+  color: var(--jx-text-3);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .row:hover &,
+  .row:focus-within &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: var(--jx-danger-soft);
+    color: var(--jx-danger);
+  }
+}
+
+@media (hover: none) {
+  .remove {
+    opacity: 1;
+  }
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin: 4px 0 0 -6px;
+  padding: 3px 8px 3px 6px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background: none;
+  color: var(--jx-text-3);
+  font: inherit;
+  font-size: var(--jx-fs-12);
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color var(--jx-fast) var(--jx-ease),
+    color var(--jx-fast) var(--jx-ease);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  &:hover {
+    background-color: var(--jx-hover);
+    color: var(--jx-text);
+  }
+}
+
+/* 成对的名目与内容（基本信息）：像登记表，左边一栏是名目 */
+.list[data-variant='pairs'] {
+  .rowFields {
+    flex-wrap: nowrap;
+  }
+
+  .cell:first-child {
+    flex: 0 0 5.4em;
+  }
+
+  .cell:first-child .text {
+    color: var(--jx-text-3);
+  }
+}
+
+/* 原作台词：一句话，下面一行小字写出处；左边一道细线 */
+.list[data-variant='quotes'] {
+  gap: 10px;
+
+  .row {
+    padding-left: 12px;
+    box-shadow: inset 2px 0 0 0 var(--jx-tint-line, var(--jx-line-strong));
+  }
+
+  .cell + .cell .text {
+    margin-top: -6px;
+    color: var(--jx-text-3);
+    font-size: var(--jx-fs-12);
+    line-height: 1.6;
+  }
+}
+
+/* 示例对话：一问一答，说话的人写在前面 */
+.list[data-variant='dialogue'] {
+  gap: 10px;
+
+  .cell {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .cellLabel {
+    box-sizing: border-box;
+    min-width: 2.5em;
+    max-width: 5em;
+    overflow: hidden;
+    padding-top: 4px;
+    line-height: 1.7;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--jx-fs-12);
+  }
+
+  .text {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+/* 身边的人：名字与关系一行，称呼与态度各一行 */
+.list[data-variant='people'] {
+  gap: 12px;
+
+  .cell:nth-child(1) {
+    flex: 0 0 34%;
+  }
+
+  .cell:nth-child(1) .text {
+    font-weight: 600;
+  }
+
+  .cell:nth-child(2) .text {
+    color: var(--jx-text-2);
+  }
+
+  .cell:nth-child(n + 3) {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .cell:nth-child(n + 3) .cellLabel {
+    padding-top: 4px;
+    line-height: 1.7;
+  }
+
+  .cell:nth-child(n + 3) .text {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-right: 0;
+    margin-left: 0;
+    color: var(--jx-text-2);
+    font-size: var(--jx-fs-13);
+  }
+}
+
+/* 一组短语（口头禅）：一行一句 */
+.list[data-variant='phrases'] {
+  .row {
+    padding-left: 14px;
+  }
+
+  .row::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--jx-line-strong);
+  }
+}

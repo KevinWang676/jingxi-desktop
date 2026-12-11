@@ -1,0 +1,10 @@
+.card {
+  position: fixed;
+  z-index: 950;
+  box-sizing: border-box;
+  max-width: 355px;
+  padding: 16px;
+  border-radius: var(--jx-radius);
+  background: var(--jx-raised);
+  box-shadow: var(--jx-shadow);
+}

@@ -1,0 +1,404 @@
+/*
+ * 鲸喜日记 · 设计变量
+ *
+ * 浅色是白天：白底、带一点蓝的灰，和常见的网页聊天一样干净；深色是夜里的海。默认跟随系统。
+ * 只有日记那一页是暖色的纸（--jx-page）：那是角色写给你的一页，像真的纸。与官网（jingxi-web）共用同一套 --jx-* 变量。
+ *
+ * 组件里只用语义变量。沿用下来的 --dsw-alias-* / --dsw-specific-* 名字保留不动（都指向 --jx-*），
+ * 新写的样式优先用 --jx-*。
+ */
+
+/*
+ * 霞鹜文楷（LXGW WenKai，SIL OFL 1.1，许可见 assets/fonts/LXGWWenKai-OFL.txt）：
+ * 随应用带一份裁剪过的常用字（GB2312 两级汉字、标点、假名，约 1.6 MB，由 scripts/subset-wenkai.py 生成）。
+ * macOS 默认不装楷体，不带这份字体的话，括号里的旁白在很多 Mac 上只能退到宋体。
+ * 系统里装了完整的霞鹜文楷时优先用系统的；这份之外的生僻字逐字退到后面的楷体、宋体。
+ */
+@font-face {
+  font-family: 'LXGW WenKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('LXGW WenKai'),
+    local('LXGWWenKai-Regular'),
+    url('../assets/fonts/LXGWWenKai-Regular.subset.woff2') format('woff2');
+}
+
+:root {
+  /* ---------- 字体 ---------- */
+  /* 一套字体栈在两个平台各取所需：macOS 取系统字体与苹方，Windows 取微软雅黑 UI */
+  --jx-font-ui:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Segoe UI', 'Noto Sans CJK SC', sans-serif;
+  /* 楷体：括号里的动作与心理、角色档案里的台词、日记。只用系统字体；没有楷体时退到宋体，仍是书写的语气 */
+  --jx-font-kai:
+    'LXGW WenKai', 'LXGW WenKai Screen', 'Kaiti SC', 'STKaiti', 'KaiTi', 'KaiTi_GB2312',
+    'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  --jx-font-mono:
+    ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --dsw-font-family: var(--jx-font-ui);
+  font-variant-ligatures: no-contextual;
+
+  /* ---------- 品牌色（两种主题下不变） ---------- */
+  --jx-accent: #3b5bf5; /* 鲸蓝：唯一的强调色，省着用 */
+  --jx-accent-strong: #2f4ad6;
+  --jx-grad-1: #4e8fff;
+  --jx-grad-2: #3b5bf5;
+  --jx-grad-3: #4a3bd6;
+  --jx-gold: #e9b84c; /* 金：只给小小的惊喜，新日记的圆点、刚记住的一件事 */
+  --jx-on-accent: #ffffff;
+
+  /* 不随主题变化的两种材质，日记页等需要「一页纸」的地方使用 */
+  --jx-sea: #0e1424;
+  --jx-sea-surface: #151c30;
+  --jx-sea-text: #e8ebf4;
+  --jx-sea-text-2: #9aa3b8;
+  --jx-page: #f6f1e7;
+  --jx-page-ink: #1f2430;
+  --jx-page-ink-2: #5b6270;
+  --jx-page-rule: rgba(31, 36, 48, 0.07);
+
+  /* ---------- 形状 ---------- */
+  --jx-radius-xs: 6px;
+  --jx-radius-s: 8px;
+  --jx-radius: 12px;
+  --jx-radius-lg: 16px;
+  --jx-radius-pill: 999px;
+
+  /* ---------- 动效：慢而软，不回弹 ---------- */
+  --jx-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --jx-ease-out: cubic-bezier(0.16, 0.8, 0.3, 1);
+  --jx-fast: 200ms;
+  --jx-slow: 300ms;
+
+  /* ---------- 层级 ---------- */
+  --jx-z-sticky: 10;
+  --jx-z-drawer: 800;
+  --jx-z-menu: 900;
+  --jx-z-modal: 1000;
+  --jx-z-popover: 1050;
+  --jx-z-toast: 2000;
+
+  /* ---------- 布局 ---------- */
+  --jx-rail-width: 64px;
+  --jx-sider-width: 240px;
+  --jx-panel-width: 360px;
+}
+
+/* ---------- 字号 ---------- */
+/* 界面里的字号都取自这一组变量；「外观 › 文字大小」整体换一档（见下方 data-text-size） */
+body {
+  --jx-fs-11: 11px;
+  --jx-fs-12: 12px;
+  --jx-fs-13: 13px;
+  --jx-fs-14: 14px;
+  --jx-fs-15: 15px;
+  --jx-fs-16: 16px;
+  --jx-fs-17: 17px;
+  --jx-fs-18: 18px;
+  --jx-fs-19: 19px;
+  --jx-fs-20: 20px;
+  --jx-fs-22: 22px;
+  --jx-fs-24: 24px;
+  --jx-fs-28: 28px;
+  /* 对话正文：15px，行高 1.7 */
+  --jx-chat-size: 15px;
+  --jx-chat-leading: 1.7;
+  /* 楷体的字面比黑体小一圈：放大一点，和旁边的界面字视觉等大 */
+  --jx-kai-scale: 1.06;
+}
+
+body[data-text-size='small'] {
+  --jx-fs-13: 12px;
+  --jx-fs-14: 13px;
+  --jx-fs-15: 14px;
+  --jx-fs-16: 15px;
+  --jx-fs-17: 16px;
+  --jx-fs-18: 17px;
+  --jx-fs-19: 18px;
+  --jx-fs-20: 19px;
+  --jx-fs-22: 20px;
+  --jx-fs-24: 22px;
+  --jx-fs-28: 26px;
+  --jx-chat-size: 14px;
+}
+
+body[data-text-size='large'] {
+  --jx-fs-11: 12px;
+  --jx-fs-12: 13px;
+  --jx-fs-13: 14px;
+  --jx-fs-14: 15px;
+  --jx-fs-15: 16px;
+  --jx-fs-16: 17px;
+  --jx-fs-17: 18px;
+  --jx-fs-18: 19px;
+  --jx-fs-19: 20px;
+  --jx-fs-20: 22px;
+  --jx-fs-22: 24px;
+  --jx-fs-24: 26px;
+  --jx-fs-28: 30px;
+  --jx-chat-size: 17px;
+}
+
+body {
+  --ds-control-height-xl: 44px;
+  --ds-control-height-l: 40px;
+  --ds-control-height-m: 36px;
+  --ds-control-height-s: 32px;
+  --ds-control-height-xs: 28px;
+
+  --ds-font-size-m: var(--jx-fs-14);
+
+  --ds-ease-in-out: var(--jx-ease);
+
+  --ds-font-family-code: var(--jx-font-mono);
+
+  --ds-transition-duration: var(--jx-fast);
+  --ds-transition-duration-slow: var(--jx-slow);
+}
+
+/* ---------- 浅色：白天 ---------- */
+/*
+ * 浅色的底就是白色，和大多数桌面应用、网页聊天一样：第一次打开不用适应，头像的颜色也不发灰。
+ * 灰阶都带一点点蓝，和墨色、鲸蓝、深色主题的夜海是同一个色温。暖色只留给日记那一页纸（--jx-page）。
+ * .jx-light：深色主题里也按浅色排的一块（日记那一页纸）。子树里的语义变量全部回到浅色的值
+ */
+body,
+.jx-light {
+  --jx-bg: #ffffff;
+  --jx-surface: #ffffff;
+  --jx-surface-2: #f4f5f7; /* 嵌在页面里的区块、输入框的底 */
+  --jx-surface-3: #eaecf0;
+  --jx-raised: #ffffff; /* 浮起的面板：菜单、弹窗、浮层，只有这一级 */
+  --jx-rail: #eef0f4;
+  --jx-sidebar: #f7f8fa;
+  --jx-paper: #ffffff; /* 角色档案、记忆 */
+  --jx-paper-2: #f4f5f7;
+  --jx-paper-ink: #1f2430;
+  --jx-paper-rule: rgba(31, 36, 48, 0.07);
+  --jx-bubble: #f0f2f5; /* 用户消息的气泡 */
+
+  --jx-text: #1f2430; /* 墨 */
+  --jx-text-2: #5b6270;
+  --jx-text-3: #636a77;
+  --jx-text-4: #8a909c; /* 只用于停用状态与装饰，不承载需要读的文字 */
+
+  --jx-line: rgba(31, 36, 48, 0.08);
+  --jx-line-2: rgba(31, 36, 48, 0.12);
+  --jx-line-strong: rgba(31, 36, 48, 0.2);
+  --jx-control-border: #878d9a; /* 输入框、勾选框的描边：与底色对比不低于 3:1 */
+
+  --jx-accent-text: #3350e8; /* 纸上的蓝字 */
+  --jx-accent-soft: rgba(59, 91, 245, 0.08);
+  --jx-accent-soft-2: rgba(59, 91, 245, 0.14);
+  --jx-accent-line: rgba(59, 91, 245, 0.32);
+  --jx-focus: #3b5bf5;
+
+  --jx-hover: rgba(31, 36, 48, 0.05);
+  --jx-active: rgba(31, 36, 48, 0.09);
+  --jx-selected: rgba(31, 36, 48, 0.07);
+
+  --jx-danger: #b3362c;
+  --jx-danger-fill: #b3362c;
+  --jx-danger-fill-hover: #9c2d24;
+  --jx-danger-soft: rgba(179, 54, 44, 0.08);
+  --jx-ok: #1f7a55;
+  --jx-ok-soft: rgba(31, 122, 85, 0.1);
+  --jx-gold-text: #8a6410;
+  --jx-gold-soft: rgba(233, 184, 76, 0.18);
+  --jx-track: rgba(31, 36, 48, 0.1);
+
+  --jx-overlay: rgba(31, 36, 48, 0.32);
+  --jx-skeleton: rgba(31, 36, 48, 0.06);
+  --jx-selection: rgba(59, 91, 245, 0.2);
+  --jx-scroll: rgba(31, 36, 48, 0.14);
+  --jx-scroll-hover: rgba(31, 36, 48, 0.28);
+
+  --jx-shadow:
+    0 0 0 1px rgba(31, 36, 48, 0.06), 0 1px 2px rgba(31, 36, 48, 0.04),
+    0 12px 32px -12px rgba(31, 36, 48, 0.18);
+  --jx-shadow-soft: 0 1px 2px rgba(31, 36, 48, 0.05), 0 4px 16px -8px rgba(31, 36, 48, 0.1);
+  /* 白底上的一页（记忆、写角色）：比 soft 多一圈细线，白纸放在白底上也看得出边 */
+  --jx-shadow-sheet:
+    0 0 0 1px rgba(31, 36, 48, 0.07), 0 1px 2px rgba(31, 36, 48, 0.05),
+    0 4px 16px -8px rgba(31, 36, 48, 0.1);
+
+  --jx-tooltip-bg: #262c3a;
+  --jx-tooltip-text: #f3f4f7;
+}
+
+.jx-light {
+  color-scheme: light;
+  color: var(--jx-text);
+}
+
+body {
+  /* 角色的色调：由头像取色，没有头像时按角色 ID 取一个稳定的色相。组件里只取很淡的一层（见文件末尾 .jx-tinted） */
+  --jx-tint: var(--jx-accent);
+}
+
+/* ---------- 深色：夜海 ---------- */
+body[data-ds-dark-theme] {
+  --jx-bg: #0e1424;
+  --jx-surface: #151c30;
+  --jx-surface-2: #1a223a;
+  --jx-surface-3: #212a45;
+  --jx-raised: #1c2540;
+  --jx-rail: #0a0f1c;
+  --jx-sidebar: #0c1220;
+  --jx-paper: #171d2f;
+  --jx-paper-2: #1d2438;
+  --jx-paper-ink: #ece9e1;
+  --jx-paper-rule: rgba(236, 233, 225, 0.08);
+  --jx-bubble: #1c2540;
+
+  --jx-text: #e8ebf4;
+  --jx-text-2: #9aa3b8;
+  --jx-text-3: #8590a8;
+  --jx-text-4: #667089;
+
+  --jx-line: rgba(232, 235, 244, 0.08);
+  --jx-line-2: rgba(232, 235, 244, 0.12);
+  --jx-line-strong: rgba(232, 235, 244, 0.22);
+  --jx-control-border: #6b7691;
+
+  --jx-accent-text: #8fa9ff;
+  --jx-accent-soft: rgba(143, 169, 255, 0.12);
+  --jx-accent-soft-2: rgba(143, 169, 255, 0.2);
+  --jx-accent-line: rgba(143, 169, 255, 0.36);
+  --jx-focus: #8fa9ff;
+
+  --jx-hover: rgba(232, 235, 244, 0.06);
+  --jx-active: rgba(232, 235, 244, 0.11);
+  --jx-selected: rgba(232, 235, 244, 0.08);
+
+  --jx-danger: #ff9a8f;
+  --jx-danger-fill: #c2453a;
+  --jx-danger-fill-hover: #d15246;
+  --jx-danger-soft: rgba(255, 154, 143, 0.12);
+  --jx-ok: #6fd3a5;
+  --jx-ok-soft: rgba(111, 211, 165, 0.12);
+  --jx-gold-text: #e9b84c;
+  --jx-gold-soft: rgba(233, 184, 76, 0.14);
+  --jx-track: rgba(232, 235, 244, 0.12);
+
+  --jx-overlay: rgba(4, 7, 14, 0.62);
+  --jx-skeleton: rgba(232, 235, 244, 0.07);
+  --jx-selection: rgba(143, 169, 255, 0.3);
+  --jx-scroll: rgba(232, 235, 244, 0.14);
+  --jx-scroll-hover: rgba(232, 235, 244, 0.28);
+
+  --jx-shadow: 0 0 0 1px rgba(232, 235, 244, 0.08), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --jx-shadow-soft: 0 0 0 1px rgba(232, 235, 244, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --jx-shadow-sheet: var(--jx-shadow-soft);
+
+  --jx-tooltip-bg: #2a3454;
+  --jx-tooltip-text: #e8ebf4;
+}
+
+/* 沿用的语义变量指向 --jx-*：在 .jx-light 上重新取一次，子树里跟着回到浅色 */
+body,
+.jx-light {
+  --dsw-alias-bg-base: var(--jx-bg);
+  --dsw-alias-bg-layer-2: var(--jx-raised);
+  --dsw-alias-bg-layer-3: var(--jx-raised);
+  --dsw-alias-bg-skeleton: var(--jx-skeleton);
+  --dsw-alias-border-inverted: transparent;
+  --dsw-alias-border-l1: var(--jx-line);
+  --dsw-alias-border-l2-darkmode-thin: var(--jx-line-2);
+  --dsw-alias-border-l2: var(--jx-line-2);
+  --dsw-alias-border-l3: var(--jx-line-strong);
+  --dsw-alias-brand-primary-invert: var(--jx-accent);
+  --dsw-alias-brand-primary: var(--jx-accent);
+  --dsw-alias-brand-text: var(--jx-accent-text);
+  --dsw-alias-button-contrast-fill: var(--jx-text-2);
+  --dsw-alias-button-elevated-fill: var(--jx-raised);
+  --dsw-alias-button-ghost-active-border: var(--jx-accent-line);
+  --dsw-alias-button-ghost-active-fill: var(--jx-accent-soft);
+  --dsw-alias-button-ghost-active-hover: var(--jx-accent-soft-2);
+  --dsw-alias-button-primary-fill: var(--jx-accent);
+  --dsw-alias-button-primary-hover: var(--jx-accent-strong);
+  --dsw-alias-interactive-bg-active: var(--jx-active);
+  --dsw-alias-interactive-bg-hover-danger: var(--jx-danger-soft);
+  --dsw-alias-interactive-bg-hover: var(--jx-hover);
+  --dsw-alias-interactive-bg-hover-accent: var(--jx-active);
+  --dsw-alias-label-caption: var(--jx-text-4);
+  --dsw-alias-label-dimmed: var(--jx-line-strong);
+  --dsw-alias-label-primary-foreground: var(--jx-on-accent);
+  --dsw-alias-label-primary-inverted: var(--jx-bg);
+  --dsw-alias-label-primary: var(--jx-text);
+  --dsw-alias-label-secondary: var(--jx-text-2);
+  --dsw-alias-label-tertiary: var(--jx-text-3);
+  --dsw-alias-markdown-citation: var(--jx-surface-3);
+  --dsw-alias-markdown-code-block-banner: var(--jx-surface-2);
+  --dsw-alias-markdown-code-block: var(--jx-surface-2);
+  --dsw-alias-markdown-inline-code: var(--jx-surface-2);
+  --dsw-alias-markdown-placeholder: var(--jx-skeleton);
+  --dsw-alias-markdown-tag: var(--jx-surface-2);
+  --dsw-alias-state-error-primary: var(--jx-danger);
+  --dsw-alias-state-error-secondary: var(--jx-danger-fill-hover);
+  --dsw-alias-toast-bg: var(--jx-tooltip-bg);
+  --dsw-specific-bubble: var(--jx-bubble);
+  --dsw-specific-input-major: var(--jx-surface);
+  --dsw-specific-login-input: var(--jx-surface);
+  --dsw-specific-menu: var(--jx-raised);
+  --dsw-alias-tooltip-bg: var(--jx-tooltip-bg);
+  --dsw-specific-selector: var(--jx-surface-2);
+  --dsw-specific-sidebar-fill: var(--jx-sidebar);
+  --dsw-specific-sidebar-nav-item-active-accent: var(--jx-selected);
+  --dsw-specific-sidebar-nav-item-hover: var(--jx-hover);
+
+  --dsw-shadow-lv3: var(--jx-shadow);
+}
+
+body[data-ds-dark-theme] {
+  --dsw-alias-brand-primary-invert: var(--jx-on-accent);
+  --dsw-alias-markdown-code-block-banner: var(--jx-surface-2);
+  --dsw-alias-markdown-code-block: var(--jx-surface);
+  --dsw-alias-markdown-inline-code: var(--jx-surface-2);
+  --dsw-specific-input-major: var(--jx-surface);
+}
+
+body {
+  --jx-chat-font: var(--jx-chat-size) / var(--jx-chat-leading) var(--jx-font-ui);
+
+  --dsw-font-markdown-h1: 600 calc(var(--jx-chat-size) * 1.5) / 1.4 var(--dsw-font-family);
+  --dsw-font-markdown-h2: 600 calc(var(--jx-chat-size) * 1.3) / 1.45 var(--dsw-font-family);
+  --dsw-font-markdown-h3: 600 calc(var(--jx-chat-size) * 1.15) / 1.5 var(--dsw-font-family);
+  --dsw-font-markdown-h4: 600 var(--jx-chat-size) / 1.7 var(--dsw-font-family);
+  --dsw-font-markdown-base: var(--jx-chat-font);
+  --dsw-font-markdown-base-strong: 600 var(--jx-chat-size) / var(--jx-chat-leading)
+    var(--dsw-font-family);
+  --dsw-font-markdown-table: var(--jx-fs-14) / 1.6 var(--dsw-font-family);
+  --dsw-font-markdown-table-head: 600 var(--jx-fs-14) / 1.6 var(--dsw-font-family);
+  --dsw-font-markdown-small: var(--jx-fs-14) / 1.7 var(--dsw-font-family);
+  --dsw-font-markdown-small-strong: 600 var(--jx-fs-14) / 1.7 var(--dsw-font-family);
+  --dsw-font-markdown-code: 0.9em / 1.6 var(--ds-font-family-code);
+  --dsw-font-markdown-code-block: var(--jx-fs-13) / 1.65 var(--ds-font-family-code);
+  --dsw-font-s-strong-14: 500 var(--jx-fs-14) / 22px var(--dsw-font-family);
+  --dsw-font-xs-13: var(--jx-fs-13) / 20px var(--dsw-font-family);
+}
+
+/*
+ * ---------- 角色的色调 ----------
+ * 在元素上设置 --jx-tint（见 tintHooks.ts 的 tintStyle）并加上 jx-tinted，子树里就能用下面这几层淡色。
+ * 派生色必须和 --jx-tint 声明在同一个元素上，否则取到的是 body 上的默认值。
+ */
+body,
+.jx-light,
+.jx-tinted {
+  --jx-tint-wash: color-mix(in srgb, var(--jx-tint) 7%, transparent);
+  --jx-tint-wash-2: color-mix(in srgb, var(--jx-tint) 13%, transparent);
+  --jx-tint-line: color-mix(in srgb, var(--jx-tint) 30%, transparent);
+  /* 色调上的文字：往墨色里压，保证对比度 */
+  --jx-tint-text: color-mix(in srgb, var(--jx-tint) 55%, var(--jx-text));
+}
+
+body[data-ds-dark-theme],
+body[data-ds-dark-theme] .jx-tinted {
+  --jx-tint-wash: color-mix(in srgb, var(--jx-tint) 11%, transparent);
+  --jx-tint-wash-2: color-mix(in srgb, var(--jx-tint) 18%, transparent);
+  --jx-tint-line: color-mix(in srgb, var(--jx-tint) 36%, transparent);
+  --jx-tint-text: color-mix(in srgb, var(--jx-tint) 45%, var(--jx-text));
+}

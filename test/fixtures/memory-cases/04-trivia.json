@@ -1,0 +1,29 @@
+{
+  "id": "04-trivia",
+  "title": "寒暄和临时任务：什么都不记",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "今天好冷啊。帮我想个请假条的开头，就说家里有事。",
+      "assistant": "可以这样写：「领导您好，因家中有事需要处理，特向您请假一天……」"
+    },
+    {
+      "user": "行，谢谢",
+      "assistant": "不客气，路上多穿点。"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 0,
+    "summary": []
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户让鲸喜帮忙写了请假条的开头，聊了两句天气就结束了。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户今天觉得很冷，因家里有事要请假\", \"real\": true, \"scope\": \"shared\", \"kind\": \"plan\"}], \"summary\": \"用户要请假。\"}"
+  }
+}

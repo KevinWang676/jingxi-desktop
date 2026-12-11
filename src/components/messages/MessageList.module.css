@@ -1,0 +1,296 @@
+.container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: var(--scroll-color) transparent;
+}
+
+.scroll {
+  display: contents;
+}
+
+@media not all and (min-width: 768px) {
+  .container {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+
+  .scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-color: var(--scroll-color) transparent;
+  }
+}
+
+.column {
+  width: calc(var(--message-list-max-width) - 2 * var(--message-list-padding-horizontal));
+  max-width: calc(100% - 2 * var(--message-list-padding-horizontal));
+  margin: 0 auto;
+  padding-bottom: 20px;
+}
+
+/* 内层滚动：输入框在滚动区之外，滚动区底部渐隐 */
+.innerScroll {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+
+  .scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-color: var(--scroll-color) transparent;
+  }
+}
+
+@media (min-width: 768px) {
+  .innerScroll .scroll {
+    scrollbar-gutter: stable both-edges;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+  }
+}
+
+/*
+ * 流程里的安静标记（前情提要、角色设定已更新）：一行小字，两边各一条细线。
+ * 上下文起点这条线以上的消息只保存在本机，不再发送给模型。
+ */
+.contextStart {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 22px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  text-align: center;
+  user-select: none;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    min-width: 16px;
+    height: 1px;
+    background-color: var(--jx-line);
+  }
+
+  > span {
+    max-width: 78%;
+  }
+
+  :global(.has-wallpaper) & {
+    &::before,
+    &::after {
+      background-color: transparent;
+    }
+
+    > span {
+      padding: 3px 12px;
+      border-radius: var(--jx-radius-s);
+      color: var(--jx-text-2);
+      background-color: var(--wallpaper-surface);
+    }
+  }
+}
+
+.contextAction {
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--jx-accent-text);
+  background: none;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.summaryDialog {
+  width: 560px;
+  max-height: calc(100dvh - 64px);
+}
+
+.summaryMeta {
+  margin-bottom: 12px;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  color: var(--jx-text-3);
+}
+
+.summaryText {
+  max-height: calc(100dvh - 240px);
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--jx-chat-font);
+  color: var(--jx-text);
+  user-select: text;
+}
+
+/* 开场白：角色先说的话，排在对话最上方 */
+.greeting {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+/* 时间分隔：两条消息相隔一小时以上时，标出后一条的时间 */
+.timeDivider {
+  margin: 6px 0 14px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+
+  :global(.has-wallpaper) & {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 1px 10px;
+    border-radius: var(--jx-radius-s);
+    color: var(--jx-text-2);
+    background-color: var(--wallpaper-surface);
+  }
+}
+
+/* ---------- 窗口化：只有视口附近的行在页面里 ---------- */
+
+/* 滚动位置由列表自己锚定（见 MessageList.tsx 的 AnchorKeeper），关掉浏览器自带的滚动锚定以免重复校正 */
+.container,
+.scroll {
+  overflow-anchor: none;
+}
+
+/* 每一行自成一个块：内部的外边距不与相邻的行合并，行高可以单独量、相加 */
+.row {
+  display: flow-root;
+}
+
+/* 没渲染的行用占位撑出高度 */
+.spacer {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/*
+ * 跳到某条消息后，它的底色亮一下再淡出：一层垫在这一行下面的底色，用外扩的阴影铺出边距，不改变布局。
+ * 每次跳转换一个新元素（见 MessageRow），连续两次跳到同一行也会再亮一次。
+ */
+.jumpHighlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.jumpFlash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--jx-radius);
+  pointer-events: none;
+  animation: jump-highlight 1.2s var(--jx-ease) both;
+}
+
+@keyframes jump-highlight {
+  0%,
+  35% {
+    background-color: var(--jx-accent-soft-2);
+    box-shadow: 0 0 0 8px var(--jx-accent-soft-2);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* 减少动态效果：不做淡出，高亮停留片刻后直接消失（由组件移除这一层） */
+@media (prefers-reduced-motion: reduce) {
+  .jumpFlash {
+    animation: none !important;
+    background-color: var(--jx-accent-soft-2);
+    box-shadow: 0 0 0 8px var(--jx-accent-soft-2);
+  }
+}
+
+/*
+ * 输入框连同它上方的「回到最新」。这一层只是把两者包在一起，输入框自己的吸底、宽度与居中照旧
+ * （见 SessionView.module.css 的 .inputContainer）；按钮浮在输入框上方，不占位置。
+ */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--jx-z-sticky);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* 内层滚动（窄窗口、聊天背景）：外层不滚动，输入框本来就在滚动区之外 */
+.footerInner {
+  position: relative;
+  margin-top: 0;
+}
+
+.latest {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-bottom: 10px;
+  padding: 0 14px 0 11px;
+  border: none;
+  border-radius: var(--jx-radius-pill);
+  color: var(--jx-text-2);
+  background-color: var(--jx-raised);
+  box-shadow: var(--jx-shadow);
+  font: inherit;
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+  animation: latest-in var(--jx-fast) var(--jx-ease-out) both;
+  transition: color var(--jx-fast) var(--jx-ease);
+
+  &:hover {
+    color: var(--jx-text);
+  }
+
+  > svg {
+    flex-shrink: 0;
+  }
+}
+
+@keyframes latest-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latest {
+    animation: none;
+  }
+}

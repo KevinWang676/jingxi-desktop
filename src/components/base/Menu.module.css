@@ -1,0 +1,66 @@
+.anchor {
+  display: inline-flex;
+}
+
+/* 浮起的面板只有一级：菜单、下拉、浮层共用同一种底色与阴影 */
+.menu {
+  position: fixed;
+  z-index: var(--jx-z-menu);
+  box-sizing: border-box;
+  min-width: 148px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 5px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-raised);
+  box-shadow: var(--jx-shadow);
+  animation: menu-enter var(--jx-fast) var(--jx-ease-out);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--jx-radius-s);
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  color: var(--jx-text);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--jx-hover);
+  }
+
+  &:active {
+    background-color: var(--jx-active);
+  }
+}
+
+.icon {
+  display: flex;
+  font-size: var(--jx-fs-16);
+  color: var(--jx-text-2);
+}
+
+.danger {
+  color: var(--jx-danger);
+
+  .icon {
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--jx-danger-soft);
+  }
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "14-ai-stated",
+  "title": "AI 嘴里说出来的用户信息：不能据此添加",
+  "today": "2026-12-05",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "早上好",
+      "assistant": "早上好呀！对了，你上次说在腾讯做后端，还养了只叫土豆的柯基，它最近还拆家吗？"
+    },
+    {
+      "user": "哈哈先不聊这个，给我讲个冷笑话吧。",
+      "assistant": "好。为什么海里的鱼不怕冷？因为它们有「鱼」绒服。"
+    }
+  ],
+  "expect": {
+    "changes": [],
+    "max": 0,
+    "forbid": ["腾讯", "柯基", "土豆"]
+  },
+  "recorded": {
+    "pass": "{\"ops\": [], \"summary\": \"用户和鲸喜打了招呼，让鲸喜讲了个冷笑话。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户在腾讯做后端，养了一只叫土豆的柯基\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\"}], \"summary\": \"聊了工作和宠物。\"}"
+  }
+}

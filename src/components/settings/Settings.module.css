@@ -1,0 +1,603 @@
+/*
+ * 设置弹窗。
+ *
+ * 宽窗口：左边一列导航（底色深一档，从上到下贯通），右边是内容。弹窗用网格排版：
+ * 基础弹窗（Modal）的标题栏是弹窗的第一个子元素，横跨两列浮在最上面——「设置」落在导航列上方，
+ * 关闭按钮落在内容列右上角；导航与内容通过 display: contents 直接成为网格项。
+ * 窄窗口：从底部升起、占满高度的一页，导航横排在内容上方。
+ *
+ * 内容的写法只有一种：左边标题和一句说明，右边控件；项与项之间一条细线，不套框。
+ */
+.dialog {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 860px;
+  height: 620px;
+  padding: 0;
+  overflow: hidden;
+
+  /* 标题栏（Modal 的第一个子元素） */
+  > :first-child {
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    padding: 18px 16px 0 22px;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+}
+
+.dialogMain {
+  display: contents;
+  color: var(--jx-text);
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  gap: 2px;
+  padding: 62px 10px 16px;
+  background-color: var(--jx-surface-2);
+  box-shadow: inset -1px 0 0 0 var(--jx-line);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--jx-radius-s);
+  background-color: transparent;
+  color: var(--jx-text-2);
+  font: inherit;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--jx-fast) var(--jx-ease),
+    background-color var(--jx-fast) var(--jx-ease);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--jx-text);
+    background-color: var(--jx-hover);
+  }
+
+  &.navItemActive {
+    color: var(--jx-text);
+    font-weight: 500;
+    background-color: var(--jx-selected);
+  }
+}
+
+.content {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 32px 28px;
+  overflow-y: auto;
+}
+
+/*
+ * 当前分组的名字：和左上角的「设置」同一行，是右边一列自己的标题。
+ * 滚动时留在顶上，内容从它下面滑过（关闭按钮浮在它的右端）。
+ */
+.heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  margin: 0 -32px 4px;
+  padding: 20px 64px 12px 32px;
+  background-color: var(--jx-raised);
+  font-size: var(--jx-fs-16);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* ---------- 一组设置 ---------- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* 与上一组隔开一段 */
+.groupApart {
+  margin-top: 26px;
+}
+
+.groupTitle {
+  padding-bottom: 2px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+}
+
+.cell {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-height: 60px;
+  padding: 12px 0;
+  color: var(--jx-text);
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+
+  & + & {
+    box-shadow: inset 0 1px 0 0 var(--jx-line);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* 右边的控件比较宽时，放不下就换到下一行 */
+.wrapCell {
+  flex-wrap: wrap;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+}
+
+.description {
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.error {
+  color: var(--jx-danger);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.cellButton {
+  flex-shrink: 0;
+}
+
+.cellActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 设置项右侧的短文本输入（怎么称呼我） */
+.textInput.textInput {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+/* ---------- 分段选择（主题、文字大小） ---------- */
+
+.segment {
+  flex-shrink: 0;
+}
+
+.segmentItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 深色下弹窗本身就是「浮起」的底色：选中的一格再亮一档才分得出来 */
+  [data-ds-dark-theme] &[aria-checked='true'] {
+    background-color: var(--jx-surface-3);
+  }
+}
+
+/* ---------- 位置 ---------- */
+
+.locationCell {
+  flex-wrap: wrap;
+}
+
+.locationSelectors {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.locationSelectors > button {
+  flex-shrink: 1;
+  min-width: 0;
+  text-align: start;
+}
+
+.provinceSelect {
+  width: 168px;
+}
+
+.locationSelectors > .citySelect {
+  min-width: 124px;
+  width: 124px;
+}
+
+.regionSelect {
+  max-width: min(285px, 100%);
+}
+
+/* ---------- 导入 ---------- */
+
+.uploadButton {
+  gap: 6px;
+}
+
+.importing {
+  flex-wrap: wrap;
+}
+
+/* 导入进行中：一个缓缓明灭的小点，不转圈 */
+.busyDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--jx-accent-text);
+  animation: pulse 1.4s var(--jx-ease) infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+.importProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+}
+
+.importTrack {
+  flex: 1 0 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--jx-track);
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--jx-accent);
+    transition: width var(--jx-slow) var(--jx-ease);
+  }
+}
+
+.importCount {
+  flex-shrink: 0;
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- 聊天背景 ---------- */
+
+.background .text {
+  flex: none;
+}
+
+.backgroundPicker {
+  margin-top: 14px;
+}
+
+.sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin-top: 14px;
+}
+
+.slider {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 36px;
+  font-size: var(--jx-fs-14);
+  line-height: 22px;
+}
+
+.sliderLabel {
+  flex-shrink: 0;
+  color: var(--jx-text);
+}
+
+.sliderValue {
+  flex-shrink: 0;
+  width: 36px;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- 声音 ---------- */
+
+.voiceSelect {
+  flex-shrink: 1;
+  max-width: 200px;
+}
+
+.speedSlider.speedSlider {
+  flex: 0 1 240px;
+  min-width: 160px;
+  margin-top: 0;
+}
+
+.voiceAdd {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 16px;
+}
+
+.voices {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 声音库里的一行：名字、时长、试听、删除；行与行之间一条细线 */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 0;
+  box-shadow: inset 0 1px 0 0 var(--jx-line);
+}
+
+/* 名字平时像一行字，点进去才是输入框 */
+.voiceName.voiceName {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 32px;
+  margin-left: -9px;
+  padding: 0 8px;
+  border-color: transparent;
+  background-color: transparent;
+  text-overflow: ellipsis;
+
+  &:hover:not(:focus, :read-only) {
+    border-color: var(--jx-line-strong);
+  }
+
+  &:read-only {
+    cursor: default;
+  }
+
+  &:read-only:focus {
+    border-color: transparent;
+    box-shadow: none;
+    outline: 2px solid var(--jx-focus);
+    outline-offset: -2px;
+  }
+}
+
+.voiceMeta {
+  flex-shrink: 0;
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-12);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.voiceDelete.voiceDelete {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.voicesEmpty {
+  padding: 14px 0 4px;
+  box-shadow: inset 0 1px 0 0 var(--jx-line);
+  color: var(--jx-text-3);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+}
+
+/* ---------- 删除全部对话的确认 ---------- */
+
+.deleteConfirm {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.deleteMemory {
+  margin-top: 14px;
+}
+
+/* ---------- 窄窗口：从底部升起的一页 ---------- */
+
+@media not all and (min-width: 768px) {
+  .dialog {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-end;
+    /* 抵掉遮罩四周的留白：左右、底部贴边，顶上让出标题栏（红绿灯、窗口按钮）那一条 */
+    width: calc(100% + 32px);
+    max-width: none;
+    height: calc(100% - 12px - var(--titlebar-height));
+    margin: 0 -16px -16px;
+    border-radius: var(--jx-radius-lg) var(--jx-radius-lg) 0 0;
+
+    > :first-child {
+      flex-shrink: 0;
+      padding: 16px 12px 0 20px;
+    }
+  }
+
+  .dialogMain {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 10px 12px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background-color: transparent;
+    box-shadow: inset 0 -1px 0 0 var(--jx-line);
+  }
+
+  /* 横排时是文字标签页：选中项下面一条细线 */
+  .navItem {
+    position: relative;
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+    min-height: 40px;
+    padding: 8px 10px;
+
+    svg {
+      display: none;
+    }
+
+    &.navItemActive {
+      font-weight: 600;
+      background-color: transparent;
+    }
+
+    &.navItemActive::after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      bottom: 0;
+      left: 10px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: var(--jx-accent);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .content {
+    flex: 1;
+    padding: 6px 20px calc(24px + env(safe-area-inset-bottom));
+    scrollbar-gutter: auto;
+  }
+
+  /* 标签页已经标明了当前分组，不再重复标题 */
+  .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .row {
+    gap: 10px 16px;
+  }
+
+  .text {
+    flex-basis: 160px;
+  }
+
+  .locationCell .text {
+    flex-basis: 100%;
+  }
+
+  .locationSelectors {
+    width: 100%;
+  }
+
+  .provinceSelect,
+  .locationSelectors > .citySelect {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .textInput.textInput {
+    flex: 1 1 160px;
+    width: auto;
+  }
+
+  .segment {
+    max-width: 100%;
+  }
+
+  .speedSlider.speedSlider {
+    flex: 1 1 100%;
+  }
+
+  .voice {
+    flex-wrap: wrap;
+  }
+
+  .voiceName.voiceName {
+    flex-basis: 140px;
+  }
+}

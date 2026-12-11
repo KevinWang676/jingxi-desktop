@@ -1,0 +1,7 @@
+allowBuilds:
+  electron: true
+  electron-winstaller: false
+# 打包进应用的依赖里有已公开漏洞的旧版本：强制用修复过的版本（由 mermaid 间接引入）
+overrides:
+  dompurify: '>=3.5.1'
+  lodash-es: '>=4.18.1'

@@ -1,0 +1,54 @@
+/* 删除对话时的「一并忘掉」：嵌在弹窗里的一块，列出会被忘掉的内容 */
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--jx-radius);
+  background-color: var(--jx-surface-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-13);
+  line-height: 20px;
+
+  li {
+    position: relative;
+    overflow-wrap: anywhere;
+    transition: color var(--jx-fast) var(--jx-ease);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: -12px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.6;
+  }
+}
+
+.struck {
+  color: var(--jx-text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--jx-text-3);
+}
+
+.more {
+  color: var(--jx-text-3);
+
+  &::before {
+    display: none;
+  }
+}

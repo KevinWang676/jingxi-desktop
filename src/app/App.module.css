@@ -1,0 +1,87 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  /* 背景图层用负 z-index 垫在所有内容之下，又不落到页面底色之后 */
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--dsw-alias-bg-base);
+}
+
+/* 桌面应用没有系统标题栏：顶部这一条用来拖动窗口，双击缩放 */
+.dragStrip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: var(--titlebar-height, 40px);
+  -webkit-app-region: drag;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 左边有角色栏时，macOS 的红绿灯几乎都落在角色栏上方：主区域只需再让出一点 */
+:global(body.platform-darwin:not(.fullscreen)) .besideRail {
+  --titlebar-left: 16px;
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.saveError {
+  flex-shrink: 0;
+  padding-right: calc(16px + var(--titlebar-right));
+}
+
+.loadingView {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.loadingState {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--jx-text-2);
+  font-size: var(--jx-fs-14);
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  :global(.has-wallpaper) & > span {
+    text-shadow: var(--wallpaper-text-halo);
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .frame {
+    position: fixed;
+    top: var(--app-viewport-top, 0px);
+    bottom: auto;
+    height: var(--app-viewport-height, 100dvh);
+  }
+
+  @supports not (height: 100dvh) {
+    .frame {
+      --app-viewport-height: 100vh;
+    }
+  }
+}
