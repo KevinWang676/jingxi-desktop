@@ -128,10 +128,11 @@ jobs:
           set -euo pipefail
           version="${TAG#v}"
           test "$version" = "$(node -p "require('./package.json').version")" || { echo "标签 $TAG 与 package.json 的版本不一致"; exit 1; }
+          # 上传时保留了 release/ 这一层目录
           mkdir out
-          cp "artifacts/JingXi-${version}-mac-arm64.dmg" out/JingXi-Mac-Apple-Silicon.dmg
-          cp "artifacts/JingXi-${version}-mac-x64.dmg" out/JingXi-Mac-Intel.dmg
-          cp "artifacts/JingXi-${version}-win-x64.exe" out/JingXi-Windows-Setup.exe
+          cp "artifacts/release/JingXi-${version}-mac-arm64.dmg" out/JingXi-Mac-Apple-Silicon.dmg
+          cp "artifacts/release/JingXi-${version}-mac-x64.dmg" out/JingXi-Mac-Intel.dmg
+          cp "artifacts/release/JingXi-${version}-win-x64.exe" out/JingXi-Windows-Setup.exe
           {
             cat .github/release-notes.md
             printf '\n<details><summary>SHA-256</summary>\n\n```text\n'
