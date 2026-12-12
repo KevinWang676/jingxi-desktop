@@ -1353,3 +1353,24 @@ test('a plan whose date is only in its sentence still gets a date', async () => 
   const [other] = readOps([{ op: 'add', text: '用户 2026-12-09 搬了家', kind: 'basic' }], 0)
   assert.equal(other.op === 'add' && other.date, undefined)
 })
+
+test('the memory page says 「你」 where the stored sentence says 「用户」, and editing round-trips', async () => {
+  const { memoryDisplayText, memoryStoredText } = await import('../src/services/memory/display.ts')
+  assert.equal(memoryDisplayText('用户养了一只橘猫，名叫年糕。'), '你养了一只橘猫，名叫年糕。')
+  assert.equal(memoryDisplayText('用户的名字是小满。'), '你的名字是小满。')
+  // 只换句首；「用户名」之类的词不动；用户自己写的、英文的都不动
+  assert.equal(memoryDisplayText('鲸喜答应用户周四提醒面试'), '鲸喜答应用户周四提醒面试')
+  assert.equal(memoryDisplayText('用户名是 xiaoman'), '用户名是 xiaoman')
+  assert.equal(memoryDisplayText('我叫小宁，养了一只叫年糕的猫'), '我叫小宁，养了一只叫年糕的猫')
+  assert.equal(memoryDisplayText('The user has a cat named Mochi'), 'The user has a cat named Mochi')
+
+  const stored = '用户养了一只橘猫，名叫年糕。'
+  // 打开编辑框什么都不改：还原后和原来一字不差，不算修改
+  assert.equal(memoryStoredText(memoryDisplayText(stored), stored), stored)
+  assert.equal(memoryStoredText('你养了两只猫，年糕和汤圆。', stored), '用户养了两只猫，年糕和汤圆。')
+  // 改写成别的说法就照原样保存；「你们」不是「你」
+  assert.equal(memoryStoredText('我养了两只猫', stored), '我养了两只猫')
+  assert.equal(memoryStoredText('你们家养了两只猫', stored), '你们家养了两只猫')
+  // 原来不是「用户」开头的，不做任何还原
+  assert.equal(memoryStoredText('你好像很喜欢猫', '我叫小宁'), '你好像很喜欢猫')
+})

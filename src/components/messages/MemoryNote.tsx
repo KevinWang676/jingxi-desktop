@@ -5,6 +5,7 @@ import { undoReplyMemory } from '../../services/chat/store.js'
 import type { AssistantMessage } from '../../services/chat/types.js'
 import type { MemoryChange } from '../../services/memory/store.js'
 import { IconChevronDownOutline14, IconSparkleOutline14 } from '../base/icons.js'
+import { memoryDisplayText } from '../../services/memory/display.js'
 import { openMemoryPage } from '../memory/memoryPageState.js'
 import styles from './MemoryNote.module.css'
 
@@ -54,7 +55,7 @@ export const MemoryNote = memo(function MemoryNote({
               <li key={`${change.id}-${index}`} className={clsx(undone && styles.struck)}>
                 <span className={styles.op}>{t(LABELS[change.op])}</span>
                 <span className={clsx(change.op === 'delete' && styles.removed)}>
-                  {change.text}
+                  {memoryDisplayText(change.text)}
                 </span>
               </li>
             ))}

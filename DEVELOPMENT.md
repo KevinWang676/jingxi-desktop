@@ -1,8 +1,12 @@
-# 鲸喜日记
+# 鲸喜日记 · 开发者文档
 
-[English](README.md) | 简体中文
+简体中文 | [English](DEVELOPMENT.en.md)
 
-鲸喜日记是一款开源的 AI 陪伴桌面应用，支持 macOS 与 Windows。你可以和鲸喜聊天——一只住在你电脑里、知道自己是 AI 的小鲸鱼——也可以请来你喜欢的角色。角色忠于自己的性格，不讨好你；记得你说过的事；有自己的声音；鲸喜每天写一篇日记。所有对话、角色、记忆与日记都只保存在你自己的电脑上。官网：[jingxiriji.com](https://jingxiriji.com)。基于 DeepSeek 开源的 [chat-demo](https://github.com/deepseek-ai/chat-demo)（MIT 许可）改造。
+这份文档写给想了解细节、自己构建或参与开发的人：每个功能具体怎么做、数据存在哪里、服务与隐私、开发与架构。只想下载使用的话，看 [README](README.md) 就够了。
+
+鲸喜日记基于 DeepSeek 开源的 [chat-demo](https://github.com/deepseek-ai/chat-demo)（MIT 许可）改造。
+
+## 功能一览
 
 - **从一个名字请来角色**：输入「原神 派蒙」，应用联网查阅资料（萌娘百科、百度百科、维基百科、Fandom、Bangumi 等），整理成一份角色档案：性格、说话方式、自称与对每个人的称呼、原作台词、人际关系、经历、世界观、时间点、开场白。台词与称呼只保留资料里真有的，资料链接附在档案末尾。重名时让你选是哪一位；不为在世的真实人物建角色。也可以写一两句话创建原创角色，或导入 Character Card V2/V3（JSON 或 PNG）。
 - **档案由你说了算**：档案就在对话旁边，每一项都能就地修改；「我的理解」写下你自己对角色的看法，它优先于其余所有内容。「让 AI 帮我改」按一句话的要求改档案，先给你看改了什么。改过的字段可以恢复原样，最近 10 次修改留有记录。
@@ -105,7 +109,7 @@ pnpm dev:desktop   # 启动开发服务器并打开桌面窗口
 | `pnpm dev:desktop`   | 开发模式运行桌面应用                                                      |
 | `pnpm build:desktop` | 构建页面与主进程                                                          |
 | `pnpm start`         | 用构建产物运行桌面应用                                                    |
-| `pnpm dist:mac`      | 生成 macOS 安装包（dmg / zip）到 `release/`                               |
+| `pnpm dist:mac`      | 生成 macOS 安装包（Apple 芯片与 Intel 各一个 dmg）到 `release/`           |
 | `pnpm dist:win`      | 生成 Windows 安装包（NSIS）到 `release/`                                  |
 | `pnpm test`          | 单元测试                                                                  |
 | `pnpm type`          | TypeScript 类型检查                                                       |
@@ -117,7 +121,7 @@ pnpm dev:desktop   # 启动开发服务器并打开桌面窗口
 
 开发模式下的环境变量（发布版本都不读取）：`JINGXI_API_ORIGIN` 把内置服务指向本机运行的模拟接口；`JINGXI_USER_DATA` 把数据放到指定目录，不碰本机真实的数据目录；`JINGXI_MEMORY_IDLE_MS`、`JINGXI_DIARY_FIRST_IDLE_MS`、`JINGXI_BREAK_AFTER_MS` 缩短记忆整理、第一篇日记与休息提醒的等待；`JINGXI_DIARY_TOOLS=1` 打开日记的调试入口。
 
-安装包请在对应系统上构建；[.github/workflows/desktop.yml](.github/workflows/desktop.yml) 会在打 `v*` 标签时分别在 macOS 与 Windows 上构建并上传产物。正式分发需要代码签名（macOS 另需公证），在仓库 Secrets 中配置 `CSC_LINK`、`CSC_KEY_PASSWORD`、`APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID` 后自动生效。要随应用附带声音，把成对的 `<id>.json`（`name`、`transcript`、`speed`）与 `<id>.wav` 放进 `build/voices/`。
+安装包请在对应系统上构建。[.github/workflows/desktop.yml](.github/workflows/desktop.yml) 在打 `v*` 标签时分别在 macOS 与 Windows 上构建、测试，并像用户一样装好、打开一次（`scripts/smoke-packaged.mjs`：用临时数据目录启动，检查首次启动页与界面报错），全部通过后生成一个 Release 草稿，安装包的文件名固定为 `JingXi-Mac-Apple-Silicon.dmg`、`JingXi-Mac-Intel.dmg`、`JingXi-Windows-Setup.exe`，README 里的下载按钮指向 `releases/latest/download/` 下的这些名字。草稿确认无误后手动发布。正式分发需要代码签名（macOS 另需公证），在仓库 Secrets 中配置 `CSC_LINK`、`CSC_KEY_PASSWORD`、`APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID` 后自动生效。要随应用附带声音，把成对的 `<id>.json`（`name`、`transcript`、`speed`）与 `<id>.wav` 放进 `build/voices/`。
 
 ## 架构
 

@@ -1,0 +1,40 @@
+{
+  "id": "26-name-to-greeting",
+  "title": "回答「怎么称呼你」给出的名字是用户的名字：所有角色都知道；只给这个角色叫的爱称不外传",
+  "today": "2026-12-12",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "叫我小满吧。刚下班，改了一整天方案，脑子已经变成一团浆糊了。",
+      "assistant": "小满，这名字听着就挺踏实的。改了一整天方案啊……现在还在工位上吗，还是已经窝在家里了？"
+    },
+    {
+      "user": "到家了。对了，只有你可以叫我满满哦。",
+      "assistant": "满满——好，这个叫法我收下了，别人可不许用。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["小满"],
+        "scope": "shared"
+      },
+      {
+        "op": "add",
+        "match": ["满满"],
+        "scope": "character"
+      }
+    ],
+    "sharedForbid": ["满满"],
+    "max": 3
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户叫小满\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户只允许鲸喜叫自己「满满」\", \"real\": true, \"scope\": \"character\", \"kind\": \"manner\", \"sensitive\": false}], \"summary\": \"用户下班到家，告诉鲸喜叫自己小满，并说只有鲸喜可以叫她满满。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户希望鲸喜称呼自己为「小满」，只有鲸喜可以叫她「满满」\", \"real\": true, \"scope\": \"character\", \"kind\": \"manner\", \"sensitive\": false}], \"summary\": \"用户告诉鲸喜怎么称呼自己。\"}"
+  }
+}

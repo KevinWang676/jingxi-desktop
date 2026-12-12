@@ -1,5 +1,6 @@
 name: Build 鲸喜日记
 
+# 打 v* 标签：在 macOS 与 Windows 上分别构建、测试安装包，再生成一个 Release 草稿（确认无误后手动发布）。
 on:
   push:
     tags: ['v*']
@@ -63,12 +64,72 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' }}
 
+      # 像用户一样打开装好的应用：首次启动页要正常显示，界面里不能有报错
+      - name: Smoke test (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --verify --deep --strict release/mac-arm64/*.app
+          node scripts/smoke-packaged.mjs release/mac-arm64/*.app/Contents/MacOS/* smoke-mac.png
+
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem release -Filter 'JingXi-*-win-x64.exe' | Select-Object -First 1
+          Start-Process -Wait -FilePath $installer.FullName -ArgumentList '/S'
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'JingXi.exe' | Select-Object -First 1
+          if (-not $exe) { throw '安装后找不到 JingXi.exe' }
+          Write-Output "安装到：$($exe.FullName)"
+          $shortcuts = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter '*.lnk' | Where-Object Name -like '鲸喜日记*'
+          if (-not $shortcuts) { throw '开始菜单里没有「鲸喜日记」' }
+          node scripts/smoke-packaged.mjs $exe.FullName smoke-windows.png
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Upload installers
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: jingxi-${{ matrix.os }}
+          name: jingxi-${{ runner.os }}
           path: |
             release/*.dmg
-            release/*.zip
             release/*.exe
+            smoke-*.png
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download installers
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: jingxi-*
+          path: artifacts
+          merge-multiple: true
+
+      # 文件名给人看：README 里的下载按钮指向 releases/latest/download/<这些名字>，不随版本变
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          test "$version" = "$(node -p "require('./package.json').version")" || { echo "标签 $TAG 与 package.json 的版本不一致"; exit 1; }
+          mkdir out
+          cp "artifacts/JingXi-${version}-mac-arm64.dmg" out/JingXi-Mac-Apple-Silicon.dmg
+          cp "artifacts/JingXi-${version}-mac-x64.dmg" out/JingXi-Mac-Intel.dmg
+          cp "artifacts/JingXi-${version}-win-x64.exe" out/JingXi-Windows-Setup.exe
+          {
+            cat .github/release-notes.md
+            printf '\n<details><summary>SHA-256</summary>\n\n```text\n'
+            (cd out && sha256sum *)
+            printf '```\n\n</details>\n'
+          } > notes.md
+          gh release create "$TAG" out/* --draft --title "鲸喜日记 ${version}" --notes-file notes.md

@@ -13,6 +13,7 @@ import {
   SHARED,
   type MemoryItem,
 } from '../../services/memory/store.js'
+import { memoryDisplayText, memoryStoredText } from '../../services/memory/display.js'
 import { useSettings } from '../../services/settings.js'
 import { formatDay } from '../../utils/format.js'
 import { Button } from '../base/Button.js'
@@ -144,8 +145,9 @@ export const MemoryItemRow = ({
       return
     }
     // 清空内容视为放弃修改；删除有单独的按钮。
-    if (draft.trim() && draft.trim() !== item.text) {
-      const error = editMemory(item.id, draft)
+    const next = memoryStoredText(draft.trim(), item.text)
+    if (next && next !== item.text) {
+      const error = editMemory(item.id, next)
       if (error) {
         showToast({ key: error, type: 'error' })
         return
@@ -179,8 +181,8 @@ export const MemoryItemRow = ({
             }}
           />
         ) : (
-          <div className={styles.text} onDoubleClick={() => setDraft(item.text)}>
-            {item.text}
+          <div className={styles.text} onDoubleClick={() => setDraft(memoryDisplayText(item.text))}>
+            {memoryDisplayText(item.text)}
           </div>
         )}
         <div className={styles.meta}>
@@ -209,7 +211,7 @@ export const MemoryItemRow = ({
             {[...item.history].reverse().map((entry, index) => (
               <li key={`${entry.at}-${index}`}>
                 <span className={styles.historyDate}>{formatDay(entry.at, zh)}</span>
-                {entry.text}
+                {memoryDisplayText(entry.text)}
               </li>
             ))}
           </ul>
@@ -219,7 +221,11 @@ export const MemoryItemRow = ({
             <Button variant="outlined" size="s" onClick={() => confirmMemory(item.id)}>
               {t('memoryStillTrue')}
             </Button>
-            <Button variant="outlined" size="s" onClick={() => setDraft(item.text)}>
+            <Button
+              variant="outlined"
+              size="s"
+              onClick={() => setDraft(memoryDisplayText(item.text))}
+            >
               {t('memoryChanged')}
             </Button>
           </div>
@@ -230,7 +236,7 @@ export const MemoryItemRow = ({
           <IconButton
             icon={<IconEditOutline16 />}
             tooltip={t('memoryEdit')}
-            onClick={() => setDraft(item.text)}
+            onClick={() => setDraft(memoryDisplayText(item.text))}
           />
           <Menu
             options={[

@@ -52,10 +52,9 @@ protocols:
 mac:
   category: public.app-category.social-networking
   icon: build/icon.png
+  # 只出 dmg：还没有自动更新，用不上 zip
   target:
     - target: dmg
-      arch: [arm64, x64]
-    - target: zip
       arch: [arm64, x64]
   hardenedRuntime: true
   gatekeeperAssess: false
@@ -68,9 +67,10 @@ win:
   icon: build/icon-win.png
   # 可执行文件名用拼音，兼容只认 ASCII 路径的旧工具；开始菜单与桌面快捷方式仍显示「鲸喜日记」
   executableName: JingXi
+  # 只出 x64：Windows on ARM 也能运行 x64 应用，一个安装包就够了
   target:
     - target: nsis
-      arch: [x64, arm64]
+      arch: [x64]
 nsis:
   oneClick: false
   perMachine: false

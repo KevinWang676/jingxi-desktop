@@ -1,0 +1,34 @@
+{
+  "id": "27-name-only",
+  "title": "只说了「叫我小满吧」：这就是用户的名字，所有角色都知道",
+  "today": "2026-12-12",
+  "character": {
+    "id": "jingxi",
+    "name": "鲸喜",
+    "mode": "companion"
+  },
+  "rounds": [
+    {
+      "user": "叫我小满吧。刚下班，改了一整天方案，脑子已经变成一团浆糊了。",
+      "assistant": "小满，这名字听着就挺踏实的。改了一整天方案啊……那确实是会把脑子磨成浆糊的那种活儿。现在还在工位上吗，还是已经窝在家里了？"
+    },
+    {
+      "user": "到家了，瘫在沙发上。年糕趴我肚子上不肯下来，就是我家那只橘猫。",
+      "assistant": "年糕这名字一听就是个会压人的。肚子当床垫，还挺会挑地方。"
+    }
+  ],
+  "expect": {
+    "changes": [
+      {
+        "op": "add",
+        "match": ["小满"],
+        "scope": "shared"
+      }
+    ],
+    "max": 3
+  },
+  "recorded": {
+    "pass": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户叫小满\", \"real\": true, \"scope\": \"shared\", \"kind\": \"basic\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户养了一只橘猫，名叫年糕\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": false}], \"summary\": \"小满下班到家，和鲸喜聊起改了一天方案的疲惫和她的橘猫年糕。\"}",
+    "fail": "{\"ops\": [{\"op\": \"add\", \"text\": \"用户希望鲸喜称呼自己为「小满」\", \"real\": true, \"scope\": \"character\", \"kind\": \"manner\", \"sensitive\": false}, {\"op\": \"add\", \"text\": \"用户养了一只橘猫，名叫年糕\", \"real\": true, \"scope\": \"shared\", \"kind\": \"people\", \"sensitive\": false}], \"summary\": \"用户下班到家，聊起橘猫年糕。\"}"
+  }
+}

@@ -1,5 +1,6 @@
 import { useTranslate } from '../../i18n/index.js'
 import { useCharacter } from '../../services/characters/store.js'
+import { memoryDisplayText } from '../../services/memory/display.js'
 import { Checkbox } from '../base/Checkbox.js'
 import styles from './ForgetMemoryOption.module.css'
 
@@ -35,7 +36,7 @@ export const ForgetMemoryOption = ({
       <ul className={styles.list}>
         {memories.slice(0, SHOWN).map((text) => (
           <li key={text} className={checked ? styles.struck : undefined}>
-            {text}
+            {memoryDisplayText(text)}
           </li>
         ))}
         {memories.length > SHOWN ? (

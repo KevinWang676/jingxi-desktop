@@ -39,6 +39,7 @@ import { Skeleton } from '../base/Skeleton.js'
 import { Switch } from '../base/Switch.js'
 import { showToast } from '../base/toastState.js'
 import { saveTextFile } from '../characters/exportFile.js'
+import { memoryDisplayText } from '../../services/memory/display.js'
 import { MemoryItemRow } from './MemoryItemRow.js'
 import { closeMemoryPage, setMemoryTab, useMemoryPage } from './memoryPageState.js'
 import styles from './MemoryPage.module.css'
@@ -99,7 +100,13 @@ export const MemoryPage: (props: {
     [items, scope]
   )
   const needle = query.trim().toLowerCase()
-  const shown = needle ? scoped.filter((item) => item.text.toLowerCase().includes(needle)) : scoped
+  const shown = needle
+    ? scoped.filter((item) =>
+        [item.text, memoryDisplayText(item.text)].some((text) =>
+          text.toLowerCase().includes(needle)
+        )
+      )
+    : scoped
   const unsure = shown.filter((item) => item.status === 'unsure')
   const rest = shown.filter((item) => item.status !== 'unsure')
   // 这一页整理时移走的条目，最近移走的在前
@@ -421,7 +428,9 @@ export const MemoryPage: (props: {
                           {archived.map((entry) => (
                             <li key={`${entry.item.id}-${entry.at}`} className={styles.archiveItem}>
                               <div className={styles.archiveMain}>
-                                <div className={styles.archiveText}>{entry.item.text}</div>
+                                <div className={styles.archiveText}>
+                                  {memoryDisplayText(entry.item.text)}
+                                </div>
                                 <div className={styles.description}>
                                   {t(
                                     entry.reason === 'cap'

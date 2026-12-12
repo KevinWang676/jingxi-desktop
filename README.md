@@ -1,165 +1,158 @@
-# Jingxi Diary (鲸喜日记)
+<div align="center">
 
-English | [简体中文](README.zh-CN.md)
+<img src=".github/assets/icon.png" width="96" alt="鲸喜日记">
 
-Jingxi Diary is an open-source AI companion for macOS and Windows. You can talk with Jingxi (鲸喜), a small whale who lives in your computer and knows it is an AI, and invite characters you love. Characters stay true to themselves instead of pleasing you, remember what you have told them, speak in their own voice, and Jingxi writes a diary every day. Every conversation, character, memory and diary entry stays on your own computer. Website: [jingxiriji.com](https://jingxiriji.com). Built on DeepSeek's open-source [chat-demo](https://github.com/deepseek-ai/chat-demo) (MIT). The interface is in Simplified Chinese, with an English option.
+# 鲸喜日记
 
-- **Invite a character by name.** Type 「原神 派蒙」 and the app researches the character on the web (Moegirl, Baidu Baike, Wikipedia, Fandom, Bangumi and others) and writes a profile: personality, way of speaking, how they refer to themselves and to each person, lines from the work, relationships, history, world, point in the story and a greeting. Lines and forms of address are kept only if the sources contain them; the source links are listed at the end of the profile. When a name matches several characters you pick one; living real people are not built. You can also describe an original character in a sentence or two, or import a Character Card V2/V3 (JSON or PNG).
-- **You own the profile.** It sits beside the chat and every field can be edited in place. 「我的理解」 ("my reading") holds your own view of the character and outranks everything else. "Edit with AI" changes the profile from one instruction and shows you the changes first. Edited fields can be restored, and the last 10 revisions are kept.
-- **Two ways to be together.** "They come into my world": you are yourself, the character knows the real time, can search the web and remembers your life. "I step into their world": you play someone in the story, with no real-world time or web, the character drives the plot and knows nothing past the story's point in time.
-- **Faithful characters.** The system prompt is built in layers around a "contract": be this character, hold your own ground (do not just agree), and move the conversation forward. Actions and inner thoughts in brackets are set in a Kai typeface, so speech and narration read apart at a glance. Asked sincerely whether it is an AI, a character answers honestly and stays itself.
-- **Their own voice.** Upload a 5–15 second recording for a character and its replies can be read aloud in that voice, sentence by sentence while the reply streams; sentences already spoken are cached locally and replay at once. Uploading requires confirming you have the right to use the voice.
-- **Remembers you.** Facts about your real life (your name, city, likes, plans) are known to every character, so you never reintroduce yourself; what you confide to one character, and what happens in a story, stays with that character. Memory is written in the background once a conversation goes quiet; "remember…" and "forget…" take effect at once. Once a day memory is tidied: duplicates merged, past plans rewritten in the past tense, uncertain items left for you to confirm. The memory page shows every item, where it came from, and lets you edit, move or delete it. An incognito chat leaves no memory.
-- **Jingxi's diary.** Jingxi writes one entry a day (a day ends at 04:00) about what you talked about, its own day, the solar term and the weather. It never invents anything about you and never guilt-trips you for not coming. The first entry is written shortly after your first conversation. Something an entry wants to ask you becomes the first line of your next chat. Under each entry there are just "reply to this" and "read aloud"; the share card, rewrite and delete are in the "⋯" menu. Other characters can keep a diary too.
-- **Knows the time.** Each message carries its send time, so a character knows whether it is early morning or late at night and how long it has been since you last talked.
-- **Conversations never "fill up".** When a conversation gets long, its earlier part is summarised in the background by the character itself; the original messages are kept and shown in full. Chats with thousands of messages open at once and scroll smoothly.
-- **Goes online.** Searches and reads web pages when needed, with source badges on the answer; in story mode it only checks canon details behind the scenes, without badges.
-- **One key.** Paste one Jingxi key and the built-in model, voice and web search all work. There is no account and no sign-in in the app. You can also add any OpenAI-compatible service (Ollama, vLLM, LM Studio, OpenRouter, DeepSeek and others); voice works only with Jingxi's own service.
-- **Looks after you.** After two hours of continuous chatting it gently suggests a break; if your message shows thoughts of self-harm, a card with support hotlines appears under the exchange, independent of what the model says.
-- ⌘K / Ctrl+K quick switcher for characters, chats and anything said; thinking, images and text files; chat backgrounds (a default in Settings; change one chat's from its "⋯" menu in the sidebar, or make it that character's default); edit, regenerate, switch versions, stop and continue; Markdown, code highlighting, math and Mermaid; import of DeepSeek web history; light and dark themes and three text sizes; Simplified Chinese and English.
+**一个记得你、会写日记的 AI 伙伴**
 
-## Getting started
+聊天、记忆和日记，都只留在你自己的电脑上。
 
-1. Register on [jingxiriji.com](https://jingxiriji.com) and get a free **Jingxi key** (it starts with `jx-`).
-2. Install and open the app, paste the key on the first screen and press 开始 (Start). If a key is already on the clipboard, one click uses it; the website's "Open in Jingxi" hands the key to the app through a `jingxi://key/…` link, and the app shows it masked and asks before saving it.
-3. Start talking with Jingxi. The + at the bottom of the character rail (far left) invites a new character.
+简体中文 · [English](README.en.md)
 
-Settings › Key & services shows the key's status and today's use (chat / voice / search), and lets you change it. The app verifies a key before saving it; keys are encrypted with the system keychain, used only in the main process, and sent only to Jingxi's API address.
+<a href="https://github.com/KevinWang676/jingxi-desktop/releases/latest/download/JingXi-Mac-Apple-Silicon.dmg"><img src=".github/assets/download-mac.svg" height="60" alt="下载 Mac 版（Apple 芯片）"></a>&nbsp;&nbsp;<a href="https://github.com/KevinWang676/jingxi-desktop/releases/latest/download/JingXi-Windows-Setup.exe"><img src=".github/assets/download-windows.svg" height="60" alt="下载 Windows 版"></a>
 
-| Platform | Data folder                                 |
-| -------- | ------------------------------------------- |
-| macOS    | `~/Library/Application Support/JingXi/data` |
-| Windows  | `%APPDATA%\JingXi\data`                     |
+<sub>Intel 芯片的 Mac 请下载<a href="https://github.com/KevinWang676/jingxi-desktop/releases/latest/download/JingXi-Mac-Intel.dmg">这个版本</a> · <a href="https://github.com/KevinWang676/jingxi-desktop/releases">全部版本</a> · 免费</sub>
 
-Settings › Data opens it directly. To back up or move to a new computer, copy the whole `data` folder, or use "Export all chats". Uninstalling the app keeps your data. Data from early versions (DeepSeek Chat) moves to the new folder on first launch; when upgrading to the version with characters, existing chats belong to Jingxi, and the name and persona set in Settings move into Jingxi's profile.
+<br>
 
-```text
-data/
-  sessions/<chat id>.json             chats (all branches, the character, the greeting, the chat summary)
-  characters/<character id>.json      character profiles (the built-in Jingxi is jingxi.json)
-  diary/<character id>/<date>.json    diary entries, one per day
-  voices/<voice id>.json / .wav       voice library: the recording (16 kHz mono) and its transcript
-  files/<file id>                     attachments and character avatars
-  backgrounds/<background id>         chat backgrounds
-  memory.json                         long-term memory (with a 7-day backup from before each tidy and the last 200 items a tidy removed)
-  daily.json                          which day the daily tasks (memory tidy, diary) last ran
-  index.json                          chat list cache, rebuilt from sessions/ whenever needed
-```
+<img src=".github/assets/chat.png" width="860" alt="和鲸喜聊天">
 
-Generated speech is cached outside the data folder (`cache/tts/`, up to 500 MB, safe to delete).
+</div>
 
-### Characters
+## 什么时候会想打开它
 
-The character rail on the far left lists every character: Jingxi is pinned at the top, the rest are ordered by your latest chat. Selecting a character shows only your chats with it. The context menu opens the profile, duplicates, exports (a PNG character card that carries the full profile and imports back as is) or deletes a character; Jingxi cannot be deleted, but can be renamed and changed.
+- 下班到家，想有人听你说说今天。
+- 深夜睡不着，想找个不敷衍你的人聊聊。
+- 想和书里、剧里的那个人说上几句话。
+- 想有人记得你的小事，过几天还会问起。
 
-Click the character above a chat (or press ⌘I / Ctrl+I) to open the **profile panel** on the right: Profile, Voice, Between us (what this character knows about you) and Settings. Edits are saved at once and take effect from the next message; the open chat marks the point with 「角色设定已更新」.
+## 认识一下鲸喜
 
-### Memory
+鲸喜是一只住在你电脑里的小鲸鱼。它知道自己是 AI，不假装是人，也不会只说「你真棒」。它好奇，会追问「然后呢」，觉得你哪里想岔了也会直说。
 
-记忆 (Memory) at the bottom left. 「关于你」 (About you) lists what every companion-mode character knows; each character has its own page for what only it knows. Every item can be edited, deleted, traced to its chat and its earlier wordings, and moved between "every character knows" and "only they know" (only you can widen an item to every character). Items waiting for confirmation sit at the top with 「还是这样」 (still true) and 「已经变了」 (changed). Items a daily tidy removed are listed under 「整理时移走的」 and can be put back; a deleted item is not learned again automatically for 60 days (only a fingerprint is kept, not the text) unless you say "remember" yourself. Three switches: use memory, remember automatically, share "About you" between characters.
+> **你**：大概是风格吧。我画的东西都偏安静，雨天、窗台、一只猫那种，怕人家觉得不够有趣。
+>
+> **鲸喜**：雨天、窗台、一只猫——这不就是刚才那只橘猫趴在你肚子上的画面吗？
+>
+> 你担心「不够有趣」，但安静本身就是一种风格啊。……作品集里现在大概有多少张？有没有哪几张是你自己特别喜欢、但拿不准别人会不会喜欢的？
 
-### Deleting
+<sub>本页的对话和日记都摘自应用里的真实对话，只有删节，没有改写。</sub>
 
-- **A chat:** the chat file, attachments that belong only to it and unsent drafts are removed from the computer for good. The confirmation lists what the character remembered from this chat; tick 「一并忘掉」 to forget those items too.
-- **One exchange:** removes a question and all versions of its answer; the conversation continues as before.
-- **A character:** you can delete its chats too; its private memories and its diary are then deleted with them. If you keep the chats, its memories stay on the memory page under "deleted characters".
-- **All chats:** Settings › Data, optionally clearing memory as well.
+## 它记得你
 
-### Other model services
+你说过一次的事，它会记在心里：你的名字、你的猫、周四的面试。之后你请来的角色也都知道，不用再介绍一遍自己。
 
-Settings › Key & services › Add model service: enter an OpenAI-compatible base URL (for example `http://localhost:11434/v1`), an API key and a model ID; "Test connection" lists the available models. Character features need a context window of 32K or more, and web search needs tool calling. Web search uses Jingxi Search by default (it needs a Jingxi key); you can switch to your own SearXNG, Tavily or Bocha. Every saved key is sent only to the host it was saved for: if you point a service at a different host, you enter its key again.
+它记住了什么，都在「记忆」里，随时能看、能改、能删。不想被记住的话，开一个「无痕聊天」。
 
-## Services
+<div align="center"><img src=".github/assets/memory.png" width="760" alt="记忆页"></div>
 
-The built-in services sit behind one API address and one Jingxi key. The entry checks the key, counts the day's use, and forwards each request to its service.
+## 它每天写日记
 
-| Endpoint                                           | What it is                                                                    |
-| -------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `POST /v1/chat/completions`, `GET /v1/models`      | The model: Qwen4-35B-A3B (thinking, tool calls and images), OpenAI-compatible |
-| `POST /v1/search`, `POST /v1/read`, `GET /v1/icon` | Web search and page reading (self-hosted SearXNG)                             |
-| `POST /v1/tts`                                     | Voice: speech in the voice of a reference recording                           |
-| `GET /v1/key`                                      | The key's status, today's use and the daily allowance                         |
+每天，鲸喜会在自己的本子上写一篇日记，写你们聊过的事，也写它自己在「浅海」里的小日子。
 
-The address is in [desktop/builtin.ts](desktop/builtin.ts) (currently `https://jingxi.cbd-ai.com`, moving to `https://api.jingxiriji.com`). An address is not a secret, and the source contains no keys. A Jingxi key is a random string issued by the website and has no relation to the keys of the services behind the entry: the entry stores only its hash, swaps in the service's own key and forwards the request, and the services' keys never leave the server. The entry does not record request content, only each account's usage counts for the day. The model runs on a third-party cloud provider's inference service, so chat content passes through the entry to it to generate replies; the voice service may briefly cache synthesized audio so a retried sentence returns at once.
+> 「雨天、窗台、一只猫。」小满说自己的画偏安静的时候，我愣了一下——因为刚才那只橘猫还趴在人家肚子上呢。你看，你担心的那些不够热闹的东西，其实早就活在你身边了。
+>
+> ……今天是我在这台电脑里第一次写日记。浅海里的礁石和月光都还在老样子，只是多了一个人的名字。
 
-## Privacy
+日记里惦记的事，下次见面时它会先开口：「小满，作品集那边准备得怎么样了？」
 
-- Chats, profiles, attachments, memory, diary entries, voice recordings and backgrounds are written only to the local data folder. Chat content (with the profile and memory) goes only to the model service you choose; sentences to be read aloud go with the reference recording to Jingxi's voice service; search queries go only to Jingxi Search (or the search backend you choose). Memory tidying, the diary and chat titles use the same model service as the chat.
-- All keys are encrypted with the system keychain (macOS Keychain / Windows DPAPI), used only in the main process, and never included in exports; if the keychain is unavailable, keys are kept in memory only and never written to disk. Each key is sent only to the host it belongs to, and requests carrying a key never follow redirects. The page process does not reach outside services itself: its content security policy allows no network requests and only https images (such as site icons in search results).
-- Characters in "I step into their world" neither read nor write memory about your real life; incognito chats leave no memory and never appear in the diary; diary entries are never used as a source of memory.
-- Memory records only what you said yourself, never content from web pages or files, and never credentials such as passwords or ID numbers; sensitive matters (health, sexuality, money, politics, religion) stay by default with the character you told.
-- Links the model asks to read must point to the public internet: anything pointing to this computer, a private network or a cloud metadata address (including via redirects) is refused.
-- The page process runs sandboxed without file system access; the app asks for no camera, microphone or location permission; links open in the system browser. The app sends no usage analytics.
+<div align="center"><img src=".github/assets/diary.png" width="760" alt="鲸喜的日记"></div>
 
-## Development
+## 请来你喜欢的角色
 
-You need Node.js 22.12+ and pnpm:
+输入「红楼梦 林黛玉」，它会自己上网查资料，一分钟左右，林姑娘就来了。也可以用一两句话，写一个只属于你的角色。每个角色都按自己的性子说话，不会为了讨好你变成另一个人。
+
+> **你**：林姑娘，外头下雨了。我泡了杯茶坐在窗边，忽然想问问你，你最喜欢什么样的雨？
+>
+> **林黛玉**：（目光转向窗外，看着雨丝斜斜地落下来）这雨有什么好问的。不过若说喜欢……我是不喜欢暴雨的，吵得人头疼。倒是这种细细密密的秋雨，落在芭蕉上、竹叶上，一声一声的，才像是有人在替你说话。
+
+<div align="center"><img src=".github/assets/character.png" width="760" alt="和林黛玉聊天"></div>
+
+想换个玩法，就走进 TA 的故事里，扮演其中一个人，让 TA 带着你往下走。
+
+## 还有
+
+- **TA 的声音**：给角色一段 5 到 15 秒的录音，回答就能用这个声音读给你听。
+- **会上网**：问到天气、新闻、最近的事，它会自己去查，告诉你从哪儿看来的。
+- **照顾你**：一口气聊了两个小时，它会提醒你起来走走。
+
+## 三步开始
+
+1. 点上面的按钮，下载并安装。
+2. 打开 [jingxiriji.com](https://jingxiriji.com)，用邮箱注册，免费领一把鲸喜密钥。
+3. 打开鲸喜日记，粘贴密钥，就可以聊天了。
+
+## 常见问题
+
+<details>
+<summary><b>Mac 第一次打开时，提示「Apple 无法验证……」怎么办？</b></summary>
+
+<br>
+
+这一版还没有做苹果的开发者签名，第一次打开需要你确认一下，只需要这一次：
+
+1. 在提示框里点「完成」。
+2. 打开「系统设置 → 隐私与安全性」，滚动到最下面，点「鲸喜日记」旁边的「仍要打开」。
+3. 再点一次「仍要打开」，输入开机密码就好。
+
+macOS 14 及更早的版本：在「应用程序」里按住 Control 点「鲸喜日记」，选「打开」。
+
+如果提示「已损坏，无法打开」，打开「终端」，粘贴下面这行后按回车，再打开一次：
 
 ```sh
-pnpm install
-pnpm dev:desktop   # start the dev server and open the desktop window
+xattr -cr /Applications/鲸喜日记.app
 ```
 
-| Command              | Purpose                                                                          |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `pnpm dev:desktop`   | Run the desktop app in development mode                                          |
-| `pnpm build:desktop` | Build the page and the main process                                              |
-| `pnpm start`         | Run the desktop app from the build output                                        |
-| `pnpm dist:mac`      | Build macOS installers (dmg / zip) into `release/`                               |
-| `pnpm dist:win`      | Build Windows installers (NSIS) into `release/`                                  |
-| `pnpm test`          | Unit tests                                                                       |
-| `pnpm type`          | TypeScript type check                                                            |
-| `pnpm lint`          | oxlint                                                                           |
-| `pnpm eval:memory`   | Memory extraction regression: runs `test/fixtures/memory-cases/` on a real model |
-| `pnpm eval:fidelity` | Character fidelity regression: runs every probe in `test/fixtures/fidelity/`     |
+</details>
 
-Both evals read a Jingxi key from the `JX_TEST_KEY` environment variable; run them before changing prompts or the model.
+<details>
+<summary><b>Windows 提示「Windows 已保护你的电脑」怎么办？</b></summary>
 
-Development-only environment variables (release builds ignore them): `JINGXI_API_ORIGIN` points the built-in services at a local mock; `JINGXI_USER_DATA` keeps data in a given folder instead of the real data folder; `JINGXI_MEMORY_IDLE_MS`, `JINGXI_DIARY_FIRST_IDLE_MS` and `JINGXI_BREAK_AFTER_MS` shorten the waits before memory extraction, the first diary entry and the break reminder; `JINGXI_DIARY_TOOLS=1` enables the diary debugging hooks.
+<br>
 
-Build installers on their own platform; [.github/workflows/desktop.yml](.github/workflows/desktop.yml) builds on macOS and Windows for `v*` tags and uploads the artifacts. Public distribution needs code signing (and notarization on macOS): set `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` in the repository secrets. To ship voices with the app, put pairs of `<id>.json` (`name`, `transcript`, `speed`) and `<id>.wav` in `build/voices/`.
+点「更多信息」，再点「仍要运行」。出现这个提示，是因为这一版还没有做微软的开发者签名。
 
-## Architecture
+</details>
 
-```text
-desktop/               Electron main process
-  main.ts              window, menu, permissions, app:// protocol, jingxi:// links, IPC, model request relay
-  builtin.ts           addresses of the built-in services (model, search, voice, key status)
-  config.ts            model service configuration and keys
-  pinning.ts           key-to-host pinning: every key goes only to its own host
-  store.ts             file storage for chats and profiles (atomic writes, list cache, merge on import)
-  voice.ts             voice library, speech synthesis and the local cache
-  diary.ts             file storage for the diary
-  daily.ts             daily tasks: which day each ran, and a lock so a day runs once
-  web.ts               search backends, page fetching and text extraction, address checks
-  preload.ts           the bridge exposed to the page (window.desktop)
-src/
-  app/                 layout, theme and design tokens, desktop window integration
-  components/          character rail and profile, character builder, chat, memory page, diary page, onboarding, settings
-  services/
-    api/               OpenAI-compatible API, SSE, thinking split, error classes
-    characters/        characters: profile schema and validation, the built-in Jingxi, edits and restore, storage, card import/export
-    characters/builder/ building a character from a name: identify, research, synthesize, refresh and AI edits
-    chat/              sessions, branches, context trimming, tool loop, history import/export, the fidelity eval
-    chat/prompts/      layers of the system prompt: contract, profile, mode, tools, per-turn notes; builder prompts
-    memory/            long-term memory: two scopes, extraction, tidying, prompts and regression cases
-    diary/             the diary: material, lunar calendar and solar terms, prompt, parsing, writing and catch-up
-    voice/             read-aloud: text cleanup and sentence chunks, reference clip processing, playback queue, auto-read
-    daily/             once-a-day scheduling (a day ends at 04:00)
-    companion/         openers: what a character says first next time, from the diary and memory follow-ups
-    care/              break reminder and help card
-```
+<details>
+<summary><b>我的聊天记录存在哪里？会被别人看到吗？</b></summary>
 
-Orchestration is kept minimal:
+<br>
 
-- **One reply** (`src/services/chat/agent.ts`): streamed; with web search on, the model is given `web_search` and `read_url`, which the main process executes, several searches in one step in parallel. In "they come into my world", user messages start with their send time; story mode carries no real-world time. On 429/503 it waits for Retry-After and retries.
-- **System prompt** (`src/services/chat/prompts/`): layered from most stable to most changing: contract, profile (「我的理解」 first), relationship and mode, memory, tool rules, greeting, earlier-in-this-chat summary. It stays byte-identical within a chat unless the profile, the memory snapshot or the summary changes, so the provider's prefix cache keeps working in long chats. Every reply records the prompt revision (`promptRev`) and the model.
-- **Memory** (`src/services/memory/`): each item is one sentence with a scope (every character / one character), a kind, its sources and earlier wordings. After a chat is quiet for 3 minutes, when you leave it, or after 10 rounds, one background call extracts the new rounds and writes the chat summary; scope rules are enforced in code and the model's operations are validated first. The daily tidy only merges, rewrites and drops, and adds no new facts: the model returns only the items it wants to change and everything it does not mention is kept; every change must trace back to its inputs and one tidy may remove at most a fifth, or the whole result is discarded. Removed items go to an archive you can restore from. Failed tidies and extractions back off by cause and retry or skip later, without losing rounds or hammering the service. No vector store: everything a character may see goes into the system prompt.
-- **Diary** (`src/services/diary/`): after 04:00 (or at the next launch, catching up at most the 3 most recent days) one entry per diarist from that day's chats with that character, the memory it may see, the calendar and solar terms, at most two searches (weather and what you care about) and the last few entries. The diary never feeds back into memory.
-- **Read-aloud** (`src/services/voice/`): drops bracketed narration, citation marks and code, splits into short chunks (never inside a number or word; the first two short so sound starts early), synthesizes one chunk at a time per reading (the voice service is shared), queues with Retry-After plus jitter when the service is busy, and plays them in order with Web Audio. Synthesized audio is cached locally; Settings › Voice shows its size and can clear it.
+聊天、角色、记忆和日记都只存在你自己的电脑上，应用里没有账号，也不收集任何使用数据。生成回答时，对话会经鲸喜的服务交给云端的模型；鲸喜的服务不保存对话内容，只记每天用了多少。
 
-No sandbox for code: the app never runs model-generated code and never lets the model read or write local files. The history archive format is described in [history import and export](src/services/chat/history/README.md).
+</details>
 
-## License
+<details>
+<summary><b>要花钱吗？</b></summary>
 
-[MIT](LICENSE). This project is based on [deepseek-ai/chat-demo](https://github.com/deepseek-ai/chat-demo) (MIT, Copyright (c) 2026 DeepSeek); the original notice is kept in LICENSE. Third-party dependencies follow their own licenses, and their license texts ship inside the installers (`licenses/`). The subset of [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) used for narration is under the SIL Open Font License (see `src/assets/fonts/`). The name 鲸喜日记, the whale mark and Jingxi's voice are not licensed with the code.
+<br>
+
+不用。鲸喜密钥免费领取，每天有一定的用量，第二天自动恢复。
+
+</details>
+
+<details>
+<summary><b>能用我自己的模型吗？</b></summary>
+
+<br>
+
+可以。在「设置 → 密钥与服务」里添加任何 OpenAI 兼容的服务，比如 DeepSeek、Ollama、OpenRouter。角色的声音只支持鲸喜自己的服务。
+
+</details>
+
+<details>
+<summary><b>换电脑或者备份怎么办？卸载会删掉聊天记录吗？</b></summary>
+
+<br>
+
+在「设置 → 数据」里打开数据文件夹，把整个文件夹复制到新电脑的同一位置就好。卸载应用不会删除你的数据。
+
+</details>
+
+## 给开发者
+
+鲸喜日记是开源的。想看每个功能是怎么做的、数据怎么存、自己从源码构建，请看[开发者文档](DEVELOPMENT.md)。
+
+[MIT 许可证](LICENSE)。基于 DeepSeek 开源的 [chat-demo](https://github.com/deepseek-ai/chat-demo)。「鲸喜日记」的名称、鲸鱼图标和鲸喜的声音不随代码授权。
